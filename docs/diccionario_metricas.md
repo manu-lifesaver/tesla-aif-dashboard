@@ -127,7 +127,18 @@ La app genera frases descriptivas cuando se cumple una regla. Cada regla usa mé
 | H5 | Deuda neta negativa (bloque 4) | "La caja supera a la deuda en N millones" |
 | H6 | Volatilidad alta frente al histórico (bloque 6) | "La volatilidad actual es X veces la mediana histórica" |
 
-Los umbrales de cada regla se definen **antes de programar** y se documentan aquí.
+### Umbrales definidos para la v1
+Las reglas comparan los **últimos 12 meses (TTM)** contra los de **hace cuatro trimestres**, para evitar la estacionalidad. Los umbrales son puntos de partida y se calibran con la tabla de disparos del EDA (`notebooks/EDA.ipynb`, sección 4).
+
+| # | Se dispara cuando | Umbral |
+|---|---|---|
+| H1 | Los ingresos TTM crecen y el margen operativo TTM baja | Ingresos > 0 % y caída del margen ≥ 0.5 puntos porcentuales |
+| H2 | La utilidad no se convierte en caja | Conversión de caja < 1, solo con utilidad neta positiva |
+| H3 | El ROE cambia de forma apreciable | Cambio ≥ 1 punto porcentual. Se atribuye al factor DuPont (margen, rotación o apalancamiento) con mayor cambio relativo (diferencia de logaritmos) |
+| H4 | Sube la intensidad de capital | Capex / ingresos sube ≥ 1 punto porcentual |
+| H5, H6 | Pertenecen a la v2 (bloques 4 y 6) | Umbrales por definir antes de programarlas |
+
+Si una regla necesita una métrica que no se puede calcular (por ejemplo, una utilidad neta negativa para la conversión de caja), **no se dispara** y la app lo indica.
 
 ---
 
