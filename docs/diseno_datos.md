@@ -17,7 +17,7 @@
 | Grupo | Columnas |
 |---|---|
 | Identificación | `periodo`, `fecha_fin`, `origen` (10-Q, 10-K o derivado) |
-| Resultados | `ingresos_totales`, `costo_ventas`, `gastos_id`, `gastos_venta_admin`, `utilidad_operativa`, `gastos_intereses`, `utilidad_neta`, `depreciacion_amortizacion` |
+| Resultados | `ingresos_totales`, `costo_ventas`, `gastos_id`, `gastos_venta_admin`, `utilidad_operativa`, `gastos_intereses`, `utilidad_neta`, `depreciacion` |
 | Balance | `efectivo_e_inversiones`, `cuentas_por_cobrar`, `inventarios`, `activo_circulante`, `activo_total`, `pasivo_circulante`, `deuda_total`, `pasivo_total`, `capital_contable` |
 | Flujo | `flujo_operativo`, `capex`, `compensacion_acciones` |
 | Segmentos (opcionales) | `ingresos_automotriz`, `ingresos_energia`, `ingresos_servicios_otros` |
@@ -53,3 +53,28 @@ El CSV guarda todo el histórico. La app permite elegir el rango de periodos (ca
 
 ## Fuera de alcance
 Proyecciones y estimaciones de analistas.
+
+## Calidad de los datos (resultado de la primera construcción)
+Cobertura: 67 trimestres, de 2010-Q1 a 2026-Q3 (último reporte: 30 de septiembre de 2026).
+Todas las validaciones pasan sin diferencias: cuadre del balance, ingresos − costo = utilidad bruta
+y suma de los cuatro trimestres = año completo (ingresos, utilidad neta y flujo operativo).
+
+| Columna | Hueco o límite | Causa |
+|---|---|---|
+| Todas, 2010 | Datos parciales en 2010 | Los reportes de 2010 no traen XBRL; hay cifras solo como comparativos de reportes posteriores |
+| Balance | 2011-Q1 vacío | Reporte sin XBRL |
+| `gastos_intereses` | 2011 (4 trimestres) | Sin etiqueta en la SEC ese año |
+| `depreciacion` | Desde 2011-Q1 | Primera etiqueta disponible |
+| `deuda_total` | Hasta 2011-Q3, 2013-Q2 a 2014-Q3 y 2015-Q1 a 2015-Q3 | Etiquetas por identificar (se resuelve en la v2) |
+| Segmentos | Vacíos en todo el histórico | `companyfacts` no incluye cifras con dimensión; se buscará otra fuente de la SEC en la v3 |
+
+## Limitaciones conocidas
+- `depreciacion` es la depreciación de propiedades, planta y equipo. No incluye amortización de
+  intangibles ni deterioro (la línea total del flujo de efectivo es una etiqueta propia de Tesla que
+  no está en `companyfacts`). Por eso el EBITDA calculado con ella es conservador.
+- `utilidad_neta` es la atribuible a los accionistas de la matriz.
+- Balance: todas las partidas de una misma fecha se toman del mismo reporte, para no mezclar cifras
+  originales con reexpresadas.
+- De 2013-Q3 a 2015-Q3 la comprobación de componentes del capital no cierra (46 a 78 millones sin
+  etiqueta identificada). El total del balance sí cuadra.
+- El Q4 de resultados y flujo se deriva (año − 9 meses); su `origen` es `derivado`.
