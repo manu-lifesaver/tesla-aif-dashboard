@@ -14,6 +14,7 @@ _Pendiente: URL de Render._
 - **5. Cómo se financió el crecimiento:** efectivo que genera la operación frente a la inversión (capex), por periodo, acumulado y por etapa.
 - **6. Economías de escala:** cómo cambian márgenes y gastos por dólar vendido cuando crecen las ventas, y qué medidas son evidencia directa y cuáles no.
 - **7. Los análisis financieros:** análisis vertical, horizontal, liquidez y deuda, DuPont y capital de trabajo, cada uno con para qué sirve y qué no puede decir.
+- **8. Tesla frente a sus pares:** cinco razones sobre ventas (márgenes operativo y neto, I+D, capex y flujo operativo) de Tesla frente a General Motors, Ford, Rivian y Lucid, con la posición de Tesla en el último año y advertencias de comparabilidad.
 - **Laboratorio:** histograma, evolución y dispersión de cualquier métrica, con una explicación de cómo leerla.
 - **Modo experto:** nombres técnicos, fórmulas y puente DuPont. Funciona en tema claro y oscuro.
 
@@ -22,6 +23,8 @@ _Pendiente: URL de Render._
 - `capitulos/`: una página por capítulo (`inicio`, `historia`, `modelo`, `negocio`, `financiamiento`, `escala`, `analisis`, `laboratorio`) y utilidades comunes de estilo (`comun.py`).
 - `narrativa.py`: texto narrativo de cada etapa de la historia, calculado con las cifras reales.
 - `negocio.py`: carga y valida los datos cualitativos del capítulo 3 (`data/negocio.json`).
+- `actualizar_pares.py`: descarga de la SEC los 10-K de GM, Ford, Rivian y Lucid y arma `data/pares_anuales.csv` (`python actualizar_pares.py`).
+- `pares.py`: calcula las razones sobre ventas y las posiciones del comparativo.
 - `entorno_sector.py`: lee `data/entorno.json` (PESTEL y cinco fuerzas) y resume los hechos por factor.
 - `modelo_negocio.py`: lee el canvas por etapa (`data/canvas.json`), inserta las cifras calculadas y cuenta los cambios entre etapas.
 - `metricas.py`: cálculo de métricas, hallazgos, etapas y financiamiento; lo usan la app y las pruebas.

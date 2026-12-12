@@ -1,4 +1,6 @@
 """Pruebas del registro de actividades: áreas válidas, horas positivas y totales coherentes."""
+import pytest
+
 import resumen_horas
 
 
@@ -11,5 +13,5 @@ def test_cada_actividad_tiene_area_valida_y_horas_positivas():
 
 def test_el_resumen_suma_las_horas_del_registro():
     df, por_area = resumen_horas.resumen()
-    assert por_area["horas"].sum() == df["horas"].sum()
+    assert por_area["horas"].sum() == pytest.approx(df["horas"].sum())
     assert list(por_area.index) == resumen_horas.AREAS
