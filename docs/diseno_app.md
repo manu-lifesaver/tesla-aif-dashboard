@@ -17,6 +17,7 @@ Cada capítulo responde una pregunta y vive en `capitulos/<nombre>.py` con una f
 | 6. Economías de escala | ¿Al vender más, cada dólar vendido cuesta menos? |
 | 7. Los análisis financieros | ¿Qué dice cada análisis clásico y qué no puede decir? |
 | 8. Tesla frente a sus pares | ¿Lo que se ve en Tesla es normal en el sector? |
+| 9. Matriz de riesgos | ¿Qué riesgos pesan más y qué dato vigilar? |
 | Laboratorio | ¿Cómo se comporta cualquier métrica? |
 
 ## Dos niveles de lectura
@@ -58,3 +59,6 @@ El capítulo 3 recoge 14 hechos del entorno en los seis factores del PESTEL y la
 
 ## Comparativo con pares
 El capítulo 8 compara cinco razones sobre ventas de Tesla con GM, Ford, Rivian y Lucid. `actualizar_pares.py` baja sus 10-K de la SEC (usa `SEC_USER_AGENT` del `.env`, igual que `actualizar_datos.py`) y escribe `data/pares_anuales.csv`. Si el archivo no existe, el capítulo avisa cómo generarlo. Cada partida usa la primera etiqueta contable disponible; si una empresa usa otra, la razón queda vacía y el script lo muestra en su reporte de cobertura. GM y Ford incluyen brazos financieros, lo que limita la comparabilidad.
+
+## Matriz de riesgos
+El capítulo 9 toma ocho hechos adversos del capítulo 3 (`ref` en `data/riesgos.json`), hereda su impacto y sus fuentes, y les asigna una probabilidad (baja, media, alta o ya presente) y un indicador a vigilar. La probabilidad es un criterio del análisis. Puntaje = impacto (1 a 3) × probabilidad (1 a 4). `tests/test_riesgos.py` comprueba que cada referencia exista y que los valores sean válidos.

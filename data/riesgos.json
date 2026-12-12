@@ -1,0 +1,62 @@
+{
+ "actualizado": "2026-12-11",
+ "criterio": "La probabilidad es un criterio del análisis; el impacto viene de data/entorno.json.",
+ "riesgos": [
+  {
+   "ref": "Fin del crédito fiscal federal para eléctricos en EE. UU.",
+   "estado": "Ya ocurrió",
+   "probabilidad": "Ya presente",
+   "por_que": "El crédito terminó el 30 de septiembre de 2025 y las ventas de eléctricos en EE. UU. cayeron casi 24% en el primer semestre de 2026 frente al mismo periodo de 2025.",
+   "indicador": "Participación de los eléctricos en las ventas nuevas de EE. UU. (Edmunds y Cox Automotive), cada mes."
+  },
+  {
+   "ref": "Desaparecen los créditos regulatorios",
+   "estado": "Ya ocurrió",
+   "probabilidad": "Ya presente",
+   "por_que": "El ingreso por créditos cayó de 2,670 millones de dólares en 2024 a 146 millones en el segundo trimestre de 2026, y el gobierno planea eliminar el comercio de créditos CAFE desde el año modelo 2028.",
+   "indicador": "Ingreso por créditos regulatorios en el estado de resultados y la nota de ingresos del 10-Q de Tesla, cada trimestre."
+  },
+  {
+   "ref": "Imagen de marca en Europa",
+   "estado": "Ya ocurrió",
+   "probabilidad": "Ya presente",
+   "por_que": "Las matriculaciones en Europa llevan tres años a la baja mientras el mercado de eléctricos crece.",
+   "indicador": "Matriculaciones mensuales de Tesla en la UE, EFTA y Reino Unido (ACEA)."
+  },
+  {
+   "ref": "Giro de los compradores hacia los híbridos",
+   "estado": "Ya ocurrió",
+   "probabilidad": "Ya presente",
+   "por_que": "Los híbridos alcanzaron 16% de las ventas ligeras de EE. UU. en el segundo trimestre de 2026, frente a 6% de los eléctricos de batería.",
+   "indicador": "Participación de híbridos y de eléctricos en las ventas ligeras de EE. UU. (EIA y Edmunds), cada trimestre."
+  },
+  {
+   "ref": "Baterías más baratas",
+   "estado": "Ya ocurrió",
+   "probabilidad": "Ya presente",
+   "por_que": "Con paquetes a 84 dólares por kWh en China, los rivales chinos ya compiten en precio y BYD superó a Tesla en eléctricos puros en 2025.",
+   "indicador": "Encuesta anual de BNEF sobre precio de baterías (diciembre) y ventas de eléctricos puros de Tesla frente a BYD."
+  },
+  {
+   "ref": "Escrutinio regulatorio de FSD",
+   "estado": "Posible",
+   "probabilidad": "Media",
+   "por_que": "La NHTSA ya está en análisis de ingeniería, etapa que puede terminar en un retiro del mercado; que ocurra y qué tan amplio sea sigue abierto.",
+   "indicador": "Estado de la investigación de la NHTSA sobre FSD y avisos de retiro (recall) que publique."
+  },
+  {
+   "ref": "Normas para coches sin volante",
+   "estado": "Posible",
+   "probabilidad": "Media",
+   "por_que": "La NHTSA abrió una revisión de la autocertificación del Cybercab en septiembre de 2026; puede confirmarla o impugnarla.",
+   "indicador": "Resolución de la NHTSA sobre la autocertificación del Cybercab."
+  },
+  {
+   "ref": "La UE suaviza su meta de 2035",
+   "estado": "Posible",
+   "probabilidad": "Media",
+   "por_que": "La propuesta de diciembre de 2025 sigue en negociación entre el Parlamento y el Consejo; puede aprobarse, cambiar o caer.",
+   "indicador": "Resultado de la negociación del Parlamento y el Consejo de la UE sobre la meta de 90% para 2035."
+  }
+ ]
+}
