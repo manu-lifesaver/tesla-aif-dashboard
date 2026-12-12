@@ -19,6 +19,38 @@ def _cifras(m):
     return resumen.cifras(m, _estados(), valuacion.cargar_precio(), valuacion.cargar_acciones(), pares.cargar_pares())
 
 
+def _conclusiones(c):
+    """Frases que dependen de las cifras: no afirman nada que los datos no sostengan."""
+    frases = []
+    if c["fcf_acum"] > 0 and c["etapas"].iloc[:2]["flujo_operativo"].sum() <= 0:
+        relacion = "es pequeño frente a su inversión" if c["fcf_12m"] < c["capex_12m"] else "cubre su inversión"
+        frases.append(f"Tesla pasó de financiarse desde fuera a generar efectivo con la operación; el flujo libre de los últimos "
+                      f"12 meses ({texto_mil_m(c['fcf_12m'])} USD) {relacion} (capex de {texto_mil_m(c['capex_12m'])} USD).")
+    if c["margen_hoy"] < c["margen_max"]:
+        frases.append(f"El margen operativo está en {texto_pct(c['margen_hoy'])}, por debajo de su máximo de {texto_pct(c['margen_max'])}.")
+    else:
+        frases.append(f"El margen operativo está en {texto_pct(c['margen_hoy'])}, en su máximo histórico.")
+    v = c["valuacion"]
+    if v:
+        compara = "más" if v["requerido"] > v["crec_ref"] else "menos"
+        frases.append(f"Con los supuestos de referencia, la cotización exige un crecimiento de ventas de {texto_pct(v['requerido'])} al año, "
+                      f"{compara} que la variación observada en {v['anio_ref']} ({texto_pct(v['crec_ref'], True)}); el análisis solo muestra qué supuestos implica.")
+    frases.append("Las apuestas nuevas (autonomía, robots, energía) se miden en el capítulo 11 con sus propios mercados; las cifras financieras "
+                  "de la SEC no las separan por segmento.")
+    return frases
+
+
+def _fechas(c):
+    """Fecha de corte de cada fuente, para que se vea qué tan actual es cada cifra."""
+    partes = [f"Estados financieros al cierre de {c['periodo']}"]
+    if c["valuacion"]:
+        partes.append(f"precio al {c['valuacion']['fecha']:%d/%m/%Y}")
+    if c["pares"]:
+        partes.append(f"pares, año {next(iter(c['pares'].values()))['anio']}")
+    partes.append("mercado: datos de 2025 y 2026 según cada fuente")
+    return "Cifras de este resumen: " + "; ".join(partes) + ". Los textos de los capítulos 3, 9 y 11 son de la fecha de redacción."
+
+
 def mostrar(m, o):
     """Resumen en seis bloques: historia, financiamiento, escala, comparativo, riesgos y valuación."""
     c = _cifras(m)
@@ -101,11 +133,9 @@ def mostrar(m, o):
              + "; ".join(f"{n.lower()} {x:.1f}% ({anio})" for n, x, anio in c["cuotas"]) + " (capítulo 11).")
 
     st.subheader("Conclusiones")
-    st.markdown(
-        "- Tesla pasó de financiarse desde fuera a generar efectivo con la operación, pero el efectivo libre de hoy es pequeño frente a su inversión.\n"
-        "- La rentabilidad se ha comprimido desde su máximo, mientras el entorno (créditos fiscales, aranceles, competencia) se vuelve menos favorable en varios frentes.\n"
-        "- La cotización exige mucho más crecimiento y margen que los observados en 2025; el análisis solo muestra qué supuestos implica.\n"
-        "- Las apuestas nuevas (autonomía, robots, energía) aún no pesan en las cifras financieras, y varias de ellas tienen mercados pequeños o líderes ajenos.")
+    st.caption("Se redactan según las cifras de arriba: si los datos cambian, cambian también las frases.")
+    st.markdown("\n".join(f"- {frase}" for frase in _conclusiones(c)))
+    st.caption(_fechas(c))
     with st.expander("Qué sigue y qué limita este análisis"):
         st.markdown(
             "- Los datos financieros son trimestrales de la SEC; las cifras por segmento no están disponibles en esta versión.\n"

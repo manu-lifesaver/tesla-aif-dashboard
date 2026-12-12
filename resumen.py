@@ -56,6 +56,7 @@ def cifras(m, estados, precio=None, acciones=None, df_pares=None):
         "margen_max": float(margen.max()), "fecha_margen_max": margen.idxmax(), "margen_hoy": float(margen.iloc[-1]),
         "etapas": etapas, "fcf_acum": float(fin["fcf_acum"]), "feo_acum": float(fin["feo_acum"]),
         "capex_acum": float(fin["capex_acum"]),
+        "fcf_12m": float(fin["fcf_ttm"]), "capex_12m": float(fin["capex_ttm"]),
         "pares": _pares(df_pares),
         "riesgos_top": lista[:3], "riesgos_presentes": sum(r["probabilidad"] == "Ya presente" for r in lista),
         "riesgos_total": len(lista),

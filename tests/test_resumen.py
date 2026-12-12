@@ -30,6 +30,22 @@ def test_cifras_basicas(datos):
     assert len(c["cuotas"]) == 4
 
 
+def test_conclusiones_dependen_de_las_cifras(datos):
+    import copy
+    from capitulos import resumen as cap
+    m, estados = datos
+    c = resumen.cifras(m, estados, valuacion.cargar_precio(), valuacion.cargar_acciones(), pares.cargar_pares())
+    base = " ".join(cap._conclusiones(c))
+    assert "por debajo de su máximo" in base
+    cima = copy.deepcopy(c)
+    cima["margen_hoy"] = cima["margen_max"]
+    assert "en su máximo histórico" in " ".join(cap._conclusiones(cima))
+    mayor = copy.deepcopy(c)
+    mayor["valuacion"]["crec_ref"] = mayor["valuacion"]["requerido"] + 0.1
+    assert "menos que la variación" in " ".join(cap._conclusiones(mayor))
+    assert "Estados financieros al cierre de" in cap._fechas(c)
+
+
 def test_flujo_libre_acumulado_es_operativo_menos_capex(datos):
     m, estados = datos
     c = resumen.cifras(m, estados)
