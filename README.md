@@ -17,6 +17,7 @@ _Pendiente: URL de Render._
 - **8. Tesla frente a sus pares:** cinco razones sobre ventas (márgenes operativo y neto, I+D, capex y flujo operativo) de Tesla frente a General Motors, Ford, Rivian y Lucid, con la posición de Tesla en el último año y advertencias de comparabilidad.
 - **9. Matriz de riesgos e indicadores a vigilar:** ocho riesgos del entorno ordenados por probabilidad e impacto (los que ya ocurrieron y los posibles), con el dato concreto que conviene seguir para saber si empeoran.
 - **10. Valuación y escenarios:** qué paga el mercado hoy (capitalización y múltiplos), cuánto tendrían que crecer las ventas para justificar el precio según el margen y el múltiplo que se suponga, y tres escenarios con supuestos editables. Descriptivo, no es una recomendación.
+- **11. Mercado por rama:** el tamaño y el ritmo del mercado de cada una de las seis ramas (coches, energía, conducción autónoma, carga, robótica y chips) y la parte que tiene Tesla donde existe un dato medible.
 - **Laboratorio:** histograma, evolución y dispersión de cualquier métrica, con una explicación de cómo leerla.
 - **Modo experto:** nombres técnicos, fórmulas y puente DuPont. Funciona en tema claro y oscuro.
 
@@ -27,6 +28,7 @@ _Pendiente: URL de Render._
 - `negocio.py`: carga y valida los datos cualitativos del capítulo 3 (`data/negocio.json`).
 - `actualizar_pares.py`: descarga de la SEC los 10-K de GM, Ford, Rivian y Lucid y arma `data/pares_anuales.csv` (`python actualizar_pares.py`).
 - `actualizar_precio.py`: descarga la cotización pública de Tesla y las acciones en circulación (`python actualizar_precio.py`); escribe `data/precio_tsla.csv` y `data/acciones_tsla.json`.
+- `mercado.py`: lee `data/mercado.json` (tamaño de mercado por rama y cuotas de Tesla) y calcula los porcentajes.
 - `valuacion.py`: múltiplos, crecimiento requerido y escenarios.
 - `riesgos.py`: une `data/riesgos.json` con el impacto y las fuentes del entorno y calcula el puntaje de cada riesgo.
 - `pares.py`: calcula las razones sobre ventas y las posiciones del comparativo.

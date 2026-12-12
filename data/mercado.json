@@ -1,0 +1,220 @@
+{
+ "actualizado": "2026-12-11",
+ "ramas": [
+  {
+   "clave": "autos",
+   "tamano": [
+    {
+     "indicador": "Ventas mundiales de eléctricos e híbridos enchufables",
+     "valor": "20.9 millones de unidades, +20.9% frente a 2024",
+     "anio": "2025",
+     "fuentes": [
+      "https://www.jdpower.com/business/news/which-brand-sold-the-most-evs-in-2025/"
+     ]
+    },
+    {
+     "indicador": "Ventas mundiales de eléctricos de batería",
+     "valor": "13.7 millones de unidades, +26.7%",
+     "anio": "2025",
+     "fuentes": [
+      "https://autovista24.autovistagroup.com/?p=56422"
+     ]
+    },
+    {
+     "indicador": "Peso de China en las ventas de eléctricos",
+     "valor": "Alrededor de 66% del total",
+     "anio": "2025",
+     "fuentes": [
+      "https://www.arenaev.com/global_ev_sales_hit_record_205_million_in_2025_with_byd_snatching_the_crown_from_tesla-news-5663.php"
+     ]
+    }
+   ],
+   "lectura": "El mercado de coches eléctricos sigue creciendo en el mundo, pero Tesla pesa cada vez menos en él: el crecimiento viene sobre todo de China y de marcas chinas."
+  },
+  {
+   "clave": "energia",
+   "tamano": [
+    {
+     "indicador": "Almacenamiento de energía instalado en el mundo",
+     "valor": "112 GW en 2025; BNEF proyecta 158 GW en 2026 y 308 GW en 2036",
+     "anio": "2025",
+     "fuentes": [
+      "https://about.bnef.com/insights/clean-energy/energy-storage-enters-the-100-gigawatt-era-three-things-to-know/"
+     ]
+    },
+    {
+     "indicador": "Instalaciones de baterías para la red (sistemas completos)",
+     "valor": "Cerca de 315 GWh, +51%",
+     "anio": "2025",
+     "fuentes": [
+      "https://electrek.co/?p=467178"
+     ]
+    }
+   ],
+   "lectura": "Es el mercado de crecimiento más rápido de los seis, y Tesla ya no es el primero: BYD lo superó en 2025."
+  },
+  {
+   "clave": "autonomia",
+   "tamano": [
+    {
+     "indicador": "Viajes pagados por semana de Waymo",
+     "valor": "Más de 500,000 en 11 ciudades y unos 3,500 vehículos",
+     "anio": "2026",
+     "fuentes": [
+      "https://axios.com/2026/06/17/robotaxi-rankings-waymo-china"
+     ]
+    },
+    {
+     "indicador": "Viajes acumulados de Apollo Go (Baidu)",
+     "valor": "Más de 20 millones, en unas dos docenas de ciudades",
+     "anio": "2026",
+     "fuentes": [
+      "https://interestingengineering.com/research/the-robotaxi-reality-check"
+     ]
+    },
+    {
+     "indicador": "Meta de Waymo para el cierre de 2026",
+     "valor": "1 millón de viajes pagados por semana",
+     "anio": "2026",
+     "fuentes": [
+      "https://interestingengineering.com/research/the-robotaxi-reality-check"
+     ]
+    }
+   ],
+   "lectura": "El mercado de robotaxis ya existe y tiene líderes con volumen medible. Tesla empezó a cobrar viajes con el Cybercab en Austin en septiembre de 2026; no encontré una cifra pública de viajes semanales comparable.",
+   "tesla_fuentes": [
+    "https://motor1.com/news/807353/tesla-cybercab-under-nhtsa-probe/"
+   ]
+  },
+  {
+   "clave": "carga",
+   "tamano": [
+    {
+     "indicador": "Puntos de carga públicos en el mundo",
+     "valor": "Más de 7 millones, +33% frente al año anterior",
+     "anio": "2025",
+     "fuentes": [
+      "https://iea.org/reports/global-ev-outlook-2026/electric-vehicle-charging-chap-6-and-10"
+     ]
+    },
+    {
+     "indicador": "Cargadores rápidos públicos en EE. UU.",
+     "valor": "Poco más de 70,000, de los que Tesla tiene cerca de 37,000 puertos",
+     "anio": "2025",
+     "fuentes": [
+      "https://axios.com/2026/02/04/tesla-supercharger-ev-public-charging"
+     ]
+    }
+   ],
+   "lectura": "En EE. UU. la red de Tesla es la más grande, con más de la mitad de los cargadores rápidos. En el resto del mundo, China concentra la mayor parte de la infraestructura."
+  },
+  {
+   "clave": "optimus",
+   "tamano": [
+    {
+     "indicador": "Humanoides enviados en el mundo",
+     "valor": "Unos 13,000 (Omdia); IDC cuenta cerca de 18,000",
+     "anio": "2025",
+     "fuentes": [
+      "https://e.vnexpress.net/news/tech/tech-news/china-s-agibot-tops-global-humanoid-robot-shipments-in-2025-5004681.html",
+      "https://itbrief.com.au/story/chinese-vendors-dominate-humanoid-robot-market-in-2025"
+     ]
+    },
+    {
+     "indicador": "Proyección de envíos para 2035",
+     "valor": "2.6 millones de unidades (Omdia)",
+     "anio": "2035",
+     "fuentes": [
+      "https://e.vnexpress.net/news/tech/tech-news/china-s-agibot-tops-global-humanoid-robot-shipments-in-2025-5004681.html"
+     ]
+    }
+   ],
+   "lectura": "Es un mercado diminuto hoy y dominado por empresas chinas (alrededor de 90% de los envíos). Las firmas de investigación no coinciden en su tamaño, lo que muestra lo temprano que está."
+  },
+  {
+   "clave": "chips",
+   "tamano": [
+    {
+     "indicador": "Mercado de chips aceleradores de IA",
+     "valor": "210 mil millones de dólares en 2025 y 273 mil millones en 2026; Global Market Insights proyecta 1.18 billones en 2035",
+     "anio": "2025",
+     "fuentes": [
+      "https://www.gminsights.com/industry-analysis/ai-accelerator-chips-market"
+     ]
+    },
+    {
+     "indicador": "Parte de Nvidia en ese mercado",
+     "valor": "Más de 76%",
+     "anio": "2025",
+     "fuentes": [
+      "https://www.gminsights.com/industry-analysis/ai-accelerator-chips-market"
+     ]
+    },
+    {
+     "indicador": "Aceleradores de IA para automóviles",
+     "valor": "10,960 millones de dólares en 2025; Mordor Intelligence proyecta 63,210 millones en 2031",
+     "anio": "2025",
+     "fuentes": [
+      "https://www.mordorintelligence.com/industry-reports/automotive-ai-accelerator-market"
+     ]
+    },
+    {
+     "indicador": "Otra estimación del mercado de chips de IA",
+     "valor": "203 mil millones de dólares en 2025 (MarketsandMarkets)",
+     "anio": "2025",
+     "fuentes": [
+      "https://www.marketsandmarkets.com/ResearchInsight/artificial-intelligence-chipset-market.asp?utm_id=AIchipmarket"
+     ]
+    }
+   ],
+   "lectura": "Tesla diseña estos chips para uso propio y no los vende, así que no tiene una cuota en este mercado. Se muestra el tamaño del mercado como referencia de lo que compite por la misma capacidad de fabricación."
+  }
+ ],
+ "cuotas": [
+  {
+   "rama": "autos",
+   "base": "Entregas de Tesla frente a ventas mundiales de eléctricos de batería",
+   "numerador": 1636129,
+   "denominador": 13697372,
+   "unidad": "vehículos",
+   "anio": "2025",
+   "fuentes": [
+    "https://www.nationthailand.com/business/automobile/40060710",
+    "https://autovista24.autovistagroup.com/?p=56422"
+   ],
+   "nota": "Cálculo propio con dos cifras de fuentes distintas."
+  },
+  {
+   "rama": "energia",
+   "base": "Parte de Tesla en el mercado mundial de almacenamiento (integradores)",
+   "valor_pct": 10.0,
+   "anio": "2025",
+   "fuentes": [
+    "https://electrek.co/2026/05/13/byd-surpasses-tesla-energy-storage-bess-benchmark-2025/"
+   ],
+   "nota": "Dato de Benchmark Mineral Intelligence; BYD tuvo 13%."
+  },
+  {
+   "rama": "carga",
+   "base": "Parte de Tesla en los cargadores rápidos de EE. UU.",
+   "valor_pct": 52.0,
+   "anio": "2025",
+   "fuentes": [
+    "https://axios.com/2026/02/04/tesla-supercharger-ev-public-charging"
+   ],
+   "nota": "Solo EE. UU."
+  },
+  {
+   "rama": "optimus",
+   "base": "Humanoides enviados por Tesla frente al total mundial",
+   "numerador": 150,
+   "denominador": 13317,
+   "unidad": "robots",
+   "anio": "2025",
+   "fuentes": [
+    "https://e.vnexpress.net/news/tech/tech-news/china-s-agibot-tops-global-humanoid-robot-shipments-in-2025-5004681.html"
+   ],
+   "nota": "Omdia; otras firmas dan cifras distintas del total."
+  }
+ ]
+}

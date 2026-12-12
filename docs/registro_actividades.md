@@ -5,9 +5,9 @@ Horas dedicadas a desarrollar y estudiar este proyecto, agrupadas por las seis �
 | Área | Actividades | Horas | % |
 |---|---:|---:|---:|
 | Elicitación y colaboración | 5 | 1.15 | 21% |
-| Análisis estratégico | 5 | 0.90 | 17% |
-| Análisis y definición del diseño | 5 | 2.55 | 48% |
+| Análisis estratégico | 6 | 1.05 | 19% |
+| Análisis y definición del diseño | 5 | 2.55 | 46% |
 | Evaluación de la solución | 2 | 0.40 | 7% |
 | Planeación y monitoreo del análisis | 1 | 0.25 | 5% |
 | Gestión del ciclo de vida de requisitos | 1 | 0.10 | 2% |
-| **Total** | 19 | **5.35** | 100% |
+| **Total** | 20 | **5.50** | 100% |

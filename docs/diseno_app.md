@@ -19,6 +19,7 @@ Cada capítulo responde una pregunta y vive en `capitulos/<nombre>.py` con una f
 | 8. Tesla frente a sus pares | ¿Lo que se ve en Tesla es normal en el sector? |
 | 9. Matriz de riesgos | ¿Qué riesgos pesan más y qué dato vigilar? |
 | 10. Valuación y escenarios | ¿Qué paga el mercado y qué tendría que pasar para justificarlo? |
+| 11. Mercado por rama | ¿Qué tan grande es cada mercado y qué parte tiene Tesla? |
 | Laboratorio | ¿Cómo se comporta cualquier métrica? |
 
 ## Dos niveles de lectura
@@ -68,3 +69,6 @@ En la primera descarga, la cobertura mostró tres huecos que se corrigieron: Tes
 
 ## Valuación y escenarios
 El capítulo 10 usa la cotización diaria (datos públicos de mercado, sin clave, descargados con `actualizar_precio.py` desde Stooq o, si falla, Yahoo Finance) y las acciones en circulación que Tesla declara a la SEC. Con las cifras de los últimos 12 meses calcula capitalización, valor de empresa y múltiplos. La parte central es una cuenta inversa: dado un margen neto y un múltiplo precio/utilidad dentro de N años y una tasa de descuento, cuánto tienen que crecer las ventas cada año para que el precio de hoy se justifique (fórmula exacta en `valuacion.py`). Los tres escenarios son supuestos ilustrativos y editables, no pronósticos. No incluye datos de ninguna cuenta de corretaje. Si los archivos de precio no existen, el capítulo avisa cómo generarlos.
+
+## Mercado por rama
+El capítulo 11 (`data/mercado.json`) da, para cada rama del capítulo 4, dos o más indicadores de tamaño del mercado con año y fuente, y una lectura. Donde existe un dato, añade la parte de Tesla: puede ser un dato directo (energía, carga) o un cálculo propio con dos cifras de fuentes distintas (coches: entregas de Tesla ÷ ventas mundiales de eléctricos de batería; robótica: robots enviados por Tesla ÷ total mundial). Las barras no son comparables entre sí porque cada una usa su base, año y alcance. Las cifras vienen de firmas de investigación y prensa especializada; donde las firmas no coinciden (robots humanoides, chips) se muestran las dos cifras. Para conducción autónoma no hay una cifra pública de viajes de Tesla comparable con la de Waymo, y se dice así. `tests/test_mercado.py` comprueba que estén las seis ramas, que toda cifra tenga fuente https y que las cuotas estén entre 0 y 100.
