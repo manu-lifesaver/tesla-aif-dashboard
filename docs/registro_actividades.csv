@@ -1,0 +1,14 @@
+fecha,ventana,actividad,area_babok,horas,tipo_horas,evidencia
+2026-12-11,13:33-13:49,Tablero Scrumban y estructura inicial del repositorio,Planeación y monitoreo del análisis,0.25,por_commits,docs/tablero_scrumban.md; commit inicial
+2026-12-11,16:41-17:12,Extracción de estados financieros de la SEC y CSV trimestral validado,Elicitación y colaboración,0.5,por_commits,actualizar_datos.py; data/estados_financieros_trimestrales.csv
+2026-12-11,17:12-17:32,"Análisis exploratorio: métricas de los bloques 1, 2, 3 y 5 y hallazgos automáticos",Análisis y definición del diseño,0.35,por_commits,notebooks/EDA.ipynb
+2026-12-11,17:32-18:39,"Métricas, catálogo explicado y diccionario de métricas",Análisis y definición del diseño,1.1,por_commits,metricas.py; catalogo.py; docs/diccionario_metricas.md
+2026-12-11,18:39-19:24,Verificación de hechos de la línea de tiempo con fuentes,Elicitación y colaboración,0.25,por_commits,data/linea_de_tiempo.csv
+2026-12-11,18:39-19:24,"Reestructuración de la app en capítulos (historia, financiamiento, escalas)",Análisis y definición del diseño,0.5,por_commits,capitulos/
+2026-12-11,19:24-20:13,Capítulo de análisis financieros y tipos de evidencia de escala,Análisis y definición del diseño,0.5,por_commits,capitulos/analisis.py; escala.py
+2026-12-11,19:24-20:13,Pruebas y verificación de cifras,Evaluación de la solución,0.3,por_commits,tests/test_metricas.py
+2026-12-11,20:13-20:51,"Investigación de ramas, rivales y fuentes del capítulo de negocio",Elicitación y colaboración,0.25,por_commits,data/negocio.json
+2026-12-11,20:13-20:51,"Modelo de negocio, FODA, FODA ampliado y narrativa por etapa",Análisis estratégico,0.4,por_commits,capitulos/negocio.py; narrativa.py
+2026-12-11,20:51-21:03,Investigación de fuentes del Business Model Canvas por etapa,Elicitación y colaboración,0.05,por_commits,data/canvas.json
+2026-12-11,20:51-21:03,Business Model Canvas por etapa y matriz de cambios,Análisis estratégico,0.15,por_commits,capitulos/modelo.py
+2026-12-11,21:03-21:07,Registro de actividades por área del BABOK y documentación,Gestión del ciclo de vida de requisitos,0.1,por_commits,docs/registro_actividades.csv

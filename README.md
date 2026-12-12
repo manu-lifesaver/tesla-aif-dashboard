@@ -31,6 +31,7 @@ _Pendiente: URL de Render._
 - `data/negocio.json`: ramas, rivales, FODA y segmentos anuales; cada dato lleva su enlace.
 - `notebooks/EDA.ipynb`: análisis exploratorio.
 - `docs/`: diseño de los datos, diccionario de métricas y diseño de la app.
+- `docs/registro_actividades.csv` y `.md`: registro de horas por actividad y por área del BABOK (IIBA); las horas se calculan con las marcas de tiempo de los commits, así que son aproximadas. `resumen_horas.py` regenera el resumen.
 - `tests/`: pruebas (`pytest`).
 - `requirements.txt`: dependencias de la app.
 
