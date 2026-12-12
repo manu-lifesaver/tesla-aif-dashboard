@@ -48,7 +48,8 @@ def mostrar(m, o):
     puesto = tabla.index[tabla["empresa"] == "Tesla"]
     if len(puesto):
         st.write(f"**Lectura:** en {anio}, Tesla ocupa el lugar {puesto[0] + 1} de {len(tabla)} "
-                 f"en «{pares.RAZONES[clave][0].lower()}».")
+                 f"en «{pares.RAZONES[clave][0].lower()}», contando de la razón más alta a la más baja "
+                 "(más alta no siempre significa mejor: en capex o I+D significa que gasta más por dólar vendido).")
     with st.expander("Cómo leer la comparación"):
         st.markdown(
             "- General Motors y Ford incluyen sus brazos financieros (crédito para compradores), "
@@ -57,6 +58,7 @@ def mostrar(m, o):
             "se parecen más a Tesla de 2012–2016 que a Tesla de hoy.\n"
             "- Los márgenes se calculan con la utilidad operativa y neta que cada empresa reporta; "
             "una empresa puede incluir partidas extraordinarias en un año.\n"
+            "- General Motors no etiqueta su gasto en I+D en los datos de la SEC, así que no aparece en esa razón.\n"
             "- Si una empresa no usa la etiqueta contable esperada para una partida, esa razón queda vacía.")
     with st.expander("Datos y fuente"):
         st.markdown("Reportes 10-K de cada empresa ante la SEC (EDGAR, API companyfacts), en millones de dólares. "

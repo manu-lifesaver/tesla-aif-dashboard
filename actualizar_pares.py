@@ -29,7 +29,7 @@ FORMULARIOS = ["10-K", "10-K/A"]
 ETIQUETAS = {
     "ingresos": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"],
     "utilidad_operativa": ["OperatingIncomeLoss"],
-    "utilidad_neta": ["NetIncomeLoss"],
+    "utilidad_neta": ["NetIncomeLoss", "NetIncomeLossAvailableToCommonStockholdersBasic", "ProfitLoss"],
     "gastos_id": ["ResearchAndDevelopmentExpense"],
     "flujo_operativo": ["NetCashProvidedByUsedInOperatingActivities"],
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
@@ -53,26 +53,33 @@ def descargar(nombre, cik):
     print(f"Guardado: {ruta.relative_to(RAIZ)}")
 
 
+def _una_etiqueta(hechos, etiqueta):
+    """Valor anual (millones de USD) de una sola etiqueta, o serie vacía."""
+    if etiqueta not in hechos:
+        return pd.Series(dtype=float)
+    df = pd.DataFrame(hechos[etiqueta]["units"].get("USD", []))
+    if df.empty or "start" not in df.columns:
+        return pd.Series(dtype=float)
+    df = df[df["form"].isin(FORMULARIOS)].copy()
+    df["fin"], df["inicio"] = pd.to_datetime(df["end"]), pd.to_datetime(df["start"])
+    df = df[((df["fin"] - df["inicio"]).dt.days >= 355) & (df["fin"].dt.month == 12) & (df["fin"].dt.day == 31)]
+    if df.empty:
+        return pd.Series(dtype=float)
+    df = df.sort_values("filed").drop_duplicates(subset="fin", keep="last")
+    return (df.set_index(df["fin"].dt.year)["val"] / MILLON).sort_index()
+
+
 def serie_anual(datos, etiquetas):
     """Valor del año completo (cierre al 31 de diciembre, formulario 10-K) en millones de USD.
 
-    Prueba las etiquetas en orden y usa la primera que tenga datos.
+    Las etiquetas se combinan en orden: cada año toma el valor de la primera que lo tenga, porque una
+    empresa puede cambiar de etiqueta con los años (por ejemplo, Ford con los ingresos de 2025).
     """
     hechos = datos["facts"].get("us-gaap", {})
+    resultado = pd.Series(dtype=float)
     for etiqueta in etiquetas:
-        if etiqueta not in hechos:
-            continue
-        df = pd.DataFrame(hechos[etiqueta]["units"].get("USD", []))
-        if df.empty or "start" not in df.columns:
-            continue
-        df = df[df["form"].isin(FORMULARIOS)].copy()
-        df["fin"], df["inicio"] = pd.to_datetime(df["end"]), pd.to_datetime(df["start"])
-        df = df[((df["fin"] - df["inicio"]).dt.days >= 355) & (df["fin"].dt.month == 12) & (df["fin"].dt.day == 31)]
-        if df.empty:
-            continue
-        df = df.sort_values("filed").drop_duplicates(subset="fin", keep="last")
-        return (df.set_index(df["fin"].dt.year)["val"] / MILLON).sort_index()
-    return pd.Series(dtype=float)
+        resultado = resultado.combine_first(_una_etiqueta(hechos, etiqueta))
+    return resultado.sort_index()
 
 
 def tabla_empresa(nombre, datos):
@@ -89,6 +96,7 @@ def tabla_tesla():
     """Tesla por año: suma de los cuatro trimestres (solo años completos)."""
     df = pd.read_csv(ESTADOS_TESLA)
     df["anio"] = df["fecha_fin"].str[:4].astype(int)
+    df = df.rename(columns={"ingresos_totales": "ingresos"})
     columnas = [c for c in ETIQUETAS if c in df.columns]
     completos = df.groupby("anio").filter(lambda g: len(g) == 4)
     anual = completos.groupby("anio")[columnas].sum(min_count=4).reset_index()

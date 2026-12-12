@@ -62,3 +62,5 @@ El capítulo 8 compara cinco razones sobre ventas de Tesla con GM, Ford, Rivian 
 
 ## Matriz de riesgos
 El capítulo 9 toma ocho hechos adversos del capítulo 3 (`ref` en `data/riesgos.json`), hereda su impacto y sus fuentes, y les asigna una probabilidad (baja, media, alta o ya presente) y un indicador a vigilar. La probabilidad es un criterio del análisis. Puntaje = impacto (1 a 3) × probabilidad (1 a 4). `tests/test_riesgos.py` comprueba que cada referencia exista y que los valores sean válidos.
+
+En la primera descarga, la cobertura mostró tres huecos que se corrigieron: Tesla no tenía ingresos (la columna se llamaba distinto), Ford cambió de etiqueta de ingresos en 2025 y de utilidad neta en 2019, 2020 y 2025. `actualizar_pares.py` ahora combina varias etiquetas año por año. General Motors no publica su gasto en I+D con una etiqueta de la SEC, por lo que queda vacío. `data/pares_anuales.csv` se versiona para que la app funcione sin descargar nada.

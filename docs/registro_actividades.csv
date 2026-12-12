@@ -16,3 +16,4 @@ fecha,ventana,actividad,area_babok,horas,tipo_horas,evidencia
 2026-12-11,21:08-21:15,Capítulo de entorno externo (PESTEL) y cinco fuerzas de Porter,Análisis estratégico,0.1,medida,capitulos/entorno.py; entorno_sector.py
 2026-12-11,21:16-21:23,Comparativo con pares: descarga SEC de GM Ford Rivian y Lucid y capítulo 8,Análisis y definición del diseño,0.1,medida,actualizar_pares.py; pares.py; capitulos/pares.py
 2026-12-11,21:24-21:31,Matriz de riesgos con probabilidad impacto e indicadores a vigilar,Análisis estratégico,0.1,medida,data/riesgos.json; riesgos.py; capitulos/riesgos.py
+2026-12-11,21:33-21:40,Corrección de etiquetas contables de los pares y revisión de la cobertura,Evaluación de la solución,0.1,medida,actualizar_pares.py; data/pares_anuales.csv

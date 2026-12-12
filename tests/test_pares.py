@@ -40,3 +40,10 @@ def test_ultimo_anio_pide_tres_empresas(df):
 
 def test_sin_csv_devuelve_none(tmp_path):
     assert pares.cargar_pares(tmp_path / "no_existe.csv") is None
+
+
+def test_el_csv_versionado_tiene_las_cinco_empresas_con_ventas():
+    df = pares.cargar_pares()
+    assert set(df["empresa"]) == set(pares.EMPRESAS)
+    assert (df["ingresos"] > 0).all() or df["ingresos"].notna().all()
+    assert df.loc[df["empresa"] == "Tesla", "ingresos"].notna().all()
