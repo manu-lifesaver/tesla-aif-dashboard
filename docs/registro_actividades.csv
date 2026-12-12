@@ -21,3 +21,5 @@ fecha,ventana,actividad,area_babok,horas,tipo_horas,evidencia
 2026-12-11,21:32-21:42,Investigación de mercado por rama y capítulo con cuotas de Tesla,Análisis estratégico,0.15,medida,data/mercado.json; mercado.py; capitulos/mercado.py
 2026-12-11,21:44-21:52,Automatización de la cotización con GitHub Actions,Planeación y monitoreo del análisis,0.1,medida,.github/workflows/actualizar_precio.yml; actualizar_precio.py
 2026-12-11,21:55-22:10,Resumen ejecutivo con cifras calculadas y conclusiones,Análisis estratégico,0.25,medida,resumen.py; capitulos/resumen.py; tests/test_resumen.py
+2026-12-11,21:47-22:02,"Activación del flujo automático: creación en GitHub, permisos y primera ejecución verificada",Evaluación de la solución,0.25,medida,.github/workflows/actualizar_precio.yml; ejecución #1 correcta
+2026-12-11,22:04-22:16,Despliegue en Render y verificación de que la app está en línea,Evaluación de la solución,0.2,medida,Servicio web tesla-aif-dashboard en Render
