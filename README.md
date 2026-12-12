@@ -27,6 +27,7 @@ _Pendiente: URL de Render._
 - `narrativa.py`: texto narrativo de cada etapa de la historia, calculado con las cifras reales.
 - `negocio.py`: carga y valida los datos cualitativos del capítulo 3 (`data/negocio.json`).
 - `actualizar_pares.py`: descarga de la SEC los 10-K de GM, Ford, Rivian y Lucid y arma `data/pares_anuales.csv` (`python actualizar_pares.py`).
+- `.github/workflows/actualizar_precio.yml`: GitHub Actions actualiza la cotización cada día hábil después del cierre de EE. UU. y sube el CSV solo si cambió.
 - `actualizar_precio.py`: descarga la cotización pública de Tesla y las acciones en circulación (`python actualizar_precio.py`); escribe `data/precio_tsla.csv` y `data/acciones_tsla.json`.
 - `mercado.py`: lee `data/mercado.json` (tamaño de mercado por rama y cuotas de Tesla) y calcula los porcentajes.
 - `valuacion.py`: múltiplos, crecimiento requerido y escenarios.

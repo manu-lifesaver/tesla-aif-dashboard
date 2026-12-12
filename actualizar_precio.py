@@ -71,6 +71,9 @@ def main():
         PRECIO, index=False, float_format="%.4f", date_format="%Y-%m-%d")
     print(f"Precio ({fuente}): {len(precios)} cierres hasta {precios['fecha'].max():%Y-%m-%d}; "
           f"último {precios['cierre'].iloc[-1]:.2f} USD")
+    if not CRUDO_SEC.exists():  # p. ej. en GitHub Actions: se conserva el dato de acciones ya versionado
+        print("Sin datos crudos de la SEC: se conserva data/acciones_tsla.json")
+        return
     acciones = acciones_en_circulacion()
     ACCIONES.write_text(json.dumps(acciones, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Acciones: {acciones['acciones_millones']:,.0f} millones al {acciones['fecha']} ({acciones['reporte']})")
