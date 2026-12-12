@@ -15,8 +15,9 @@ def mostrar(m, o):
         "Si el efectivo que genera la operación alcanza para pagar las inversiones, la empresa "
         "se financia sola. Si no, necesita capital o deuda.")
 
-    vista = st.radio("Qué ver", ["Cada 12 meses", "Acumulado desde 2010"], horizontal=True, key="vista_financiamiento")
-    tabla = metricas.financiamiento(m).dropna(subset=["feo_ttm", "capex_ttm"]) / 1000
+    acumulado = f"Acumulado desde {m.df.loc[o.fecha_ini, 'periodo']}"
+    vista = st.radio("Qué ver", ["Cada 12 meses", acumulado], horizontal=True, key="vista_financiamiento")
+    tabla = metricas.financiamiento(m, o.fecha_ini, o.fecha_fin).dropna(subset=["feo_ttm", "capex_ttm"]) / 1000
     figura = go.Figure()
     if vista == "Cada 12 meses":
         figura.add_bar(x=tabla.index, y=tabla["feo_ttm"], name="Efectivo que genera la operación", marker_color=ENTRA)
@@ -32,18 +33,19 @@ def mostrar(m, o):
                            line=dict(color=SALE, width=2))
         figura.add_scatter(x=tabla.index, y=tabla["fcf_acum"], name="Efectivo libre acumulado", mode="lines",
                            line=dict(color=tinta(), width=2))
-        titulo = "Lo acumulado desde 2010: cuándo la operación alcanzó a la inversión"
+        titulo = "Lo acumulado en el periodo: cuándo la operación alcanzó a la inversión"
     figura.update_yaxes(title="Miles de millones de USD")
     figura.update_xaxes(title="Cierre del trimestre")
     figura.update_traces(hovertemplate="%{y:,.1f} mil millones USD")
     sombrear_etapas(figura)
+    figura.update_xaxes(range=[o.fecha_ini, o.fecha_fin])
     estilo(figura, titulo)
     st.plotly_chart(figura)
 
     st.subheader("¿Cuánto de la inversión pagó la propia operación?")
-    resumen = metricas.resumen_por_etapa(m)
+    resumen = metricas.resumen_por_etapa(m, o.fecha_ini, o.fecha_fin)
     insuficientes = [n for n in resumen.index if not resumen.loc[n, "cobertura_capex"] >= 1]
-    if insuficientes and insuficientes[-1] != resumen.index[-1]:
+    if len(resumen) > 1 and insuficientes and insuficientes[-1] != resumen.index[-1]:
         st.success(
             f"**En una frase:** hasta la etapa «{insuficientes[-1][3:]}» la operación no alcanzó a pagar el "
             "crecimiento y hubo que financiarlo desde fuera (accionistas, deuda o efectivo previo). "
@@ -84,12 +86,12 @@ def mostrar(m, o):
         st.dataframe(texto_tabla)
         st.caption("Millones de USD. Operación / capex = cobertura: menor a 1, la operación no alcanzó; n.a., consumió caja.")
 
-    total = metricas.financiamiento(m).iloc[-1]
+    total = metricas.financiamiento(m, o.fecha_ini, o.fecha_fin).iloc[-1]
     st.info(
-        f"Desde 2010 Tesla generó {total['feo_acum'] / 1000:,.1f} mil millones de dólares con su operación y "
+        f"Entre {m.df.loc[o.fecha_ini, 'periodo']} y {m.df.loc[o.fecha_fin, 'periodo']} Tesla generó {total['feo_acum'] / 1000:,.1f} mil millones de dólares con su operación y "
         f"destinó {total['capex_acum'] / 1000:,.1f} mil millones a capex; la diferencia acumulada es "
         f"{total['fcf_acum'] / 1000:,.1f} mil millones. Las cifras de 2010 son parciales.")
 
     if o.experto:
         st.subheader("Tabla completa")
-        st.dataframe(metricas.financiamiento(m).round(2))
+        st.dataframe(metricas.financiamiento(m, o.fecha_ini, o.fecha_fin).round(2))

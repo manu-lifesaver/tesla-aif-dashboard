@@ -6,20 +6,37 @@ import metricas
 from capitulos.comun import ESCALA_TEMPERATURA, estilo, estrella
 from catalogo import CATALOGO, formato_eje, nombre, panel_lectura, resumen_metrica
 
-OPCIONES = ["gasto_vya_pct_ingresos", "margen_operativo", "margen_bruto", "id_ingresos", "rotacion_activos"]
+# Qué tan directa es cada medida como prueba de economías de escala, y por qué
+EVIDENCIA = {
+    "gasto_vya_pct_ingresos": ("Evidencia directa",
+                               "Ventas y administración son en buena parte gastos fijos: si las ventas crecen, pesan menos por dólar vendido."),
+    "id_ingresos": ("Evidencia directa",
+                    "Investigación y desarrollo se paga una vez y sirve para todas las unidades vendidas; por eso baja cuando se vende más."),
+    "margen_operativo": ("Resultado combinado",
+                         "Junta el costo de producir y los gastos fijos: es la medida que más se acerca a «cada dólar vendido cuesta menos»."),
+    "margen_bruto": ("Evidencia ambigua",
+                     "Refleja el costo de producir, pero también los precios y la mezcla de modelos: si Tesla baja precios, puede no subir aunque produzca más barato."),
+    "rotacion_activos": ("Eficiencia, no costo",
+                         "Mide cuánto se usan las fábricas, no cuánto cuesta producir. Cae cuando se abren plantas nuevas aunque haya escala."),
+}
+OPCIONES = list(EVIDENCIA)
 
 
 def mostrar(m, o):
     """Relación entre el tamaño de las ventas y los márgenes o gastos por dólar vendido."""
-    st.header("3. Economías de escala")
+    st.header("3. Economías de escala: ¿qué dicen los datos?")
     st.write(
         "Hay economía de escala cuando, al vender más, cada dólar vendido cuesta menos producirlo o "
         "administrarlo: los gastos fijos se reparten entre más unidades. En los estados financieros se "
         "busca comparando el tamaño de las ventas con los márgenes y con los gastos por dólar vendido.")
+    st.caption("Las cinco medidas de este capítulo no pesan igual como prueba: unas muestran el efecto de forma directa "
+               "y otras dependen de otros factores. Debajo de cada gráfica se indica cuál es el caso.")
 
     datos = metricas.escala(m).loc[o.fecha_ini:o.fecha_fin]
     clave = st.selectbox("Qué comparar con el tamaño de las ventas", OPCIONES,
                          format_func=lambda k: nombre(k, o.experto), key="escala_y")
+    tipo, razon = EVIDENCIA[clave]
+    st.markdown(f"**Tipo de evidencia: {tipo}.** {razon}")
     graficable = datos[["ingresos_ttm", clave]].dropna().reset_index()
     graficable["año"] = graficable["fecha_fin"].dt.year
     if graficable.empty:
@@ -46,7 +63,16 @@ def mostrar(m, o):
         f"(correlación de rangos de {correlacion:+.2f}, entre −1 y +1). "
         "Que dos cosas se muevan juntas no demuestra que una cause la otra: ayuda a formular la pregunta, "
         "no a cerrarla.")
-    st.caption("Los primeros años pesan mucho: con ventas pequeñas, cualquier gasto fijo se nota enorme.")
+    st.caption("Los primeros años pesan mucho: con ventas pequeñas, cualquier gasto fijo se nota enorme. "
+               "Además, las ventas de Tesla casi siempre crecieron con el paso del tiempo, así que «más grande» y «más reciente» "
+               "van juntos: el color por año ayuda a distinguirlos, pero no los separa del todo.")
+
+    if o.experto:
+        st.subheader("Correlación de rangos con el tamaño de las ventas")
+        corr = datos.corr(method="spearman")["ingresos_ttm"].drop("ingresos_ttm")
+        corr.index = [nombre(k, True) for k in corr.index]
+        st.dataframe(corr.round(2).rename("Spearman"))
+        st.caption("Entre −1 y +1, dentro del periodo elegido. Mide si dos series suben juntas, no si una causa la otra.")
 
     anual = metricas.escala(m)
     anual = anual[anual.index.month == 12]
@@ -63,3 +89,13 @@ def mostrar(m, o):
             f"- El margen bruto, en cambio, se movió poco: pasó de {a['margen_bruto']:.1%} a {b['margen_bruto']:.1%}. "
             "Una lectura posible es que Tesla no se quedó con todo el ahorro de producir más, sino que "
             "bajó precios para vender más; los datos solos no lo demuestran, habría que contrastarlo con precios y entregas.")
+        st.subheader("Lo que complica la historia")
+        ultimo_anio = anual.index.max()
+        if ultimo_anio > 2022:
+            c = anual.loc[ultimo_anio]
+            st.markdown(
+                f"- Desde 2022 hasta el cierre de {ultimo_anio}, las ventas de 12 meses pasaron de "
+                f"{b['ingresos_ttm'] / 1000:,.1f} a {c['ingresos_ttm'] / 1000:,.1f} mil millones, pero el margen operativo "
+                f"pasó de {b['margen_operativo']:.1%} a {c['margen_operativo']:.1%}.\n"
+                "- Si la escala fuera lo único que importa, vender más debería seguir mejorando el margen. No pasó así: "
+                "los precios, la competencia y la mezcla de productos también pesan. La escala ayuda, pero no actúa sola.")

@@ -212,27 +212,30 @@ def etapa_de(fecha):
     return "Sin etapa"
 
 
-def financiamiento(m):
-    """Cómo se pagó el crecimiento: flujo operativo, capex, flujo libre y acumulados."""
-    d = m.df
+def financiamiento(m, inicio=None, fin=None):
+    """Cómo se pagó el crecimiento: flujo operativo, capex, flujo libre y acumulados.
+
+    Los acumulados parten del primer trimestre del periodo elegido (por defecto, todo el historial).
+    """
+    d = m.df.loc[inicio:fin]
     tabla = pd.DataFrame({
         "feo_ttm": m.ttm["flujo_operativo"],
         "capex_ttm": m.ttm["capex"],
         "fcf_ttm": m.ttm["flujo_operativo"] - m.ttm["capex"],
         "feo_acum": d["flujo_operativo"].cumsum(),
         "capex_acum": d["capex"].cumsum(),
-    })
+    }).loc[inicio:fin]
     tabla["fcf_acum"] = tabla["feo_acum"] - tabla["capex_acum"]
     tabla["cobertura_capex_ttm"] = tabla["feo_ttm"] / tabla["capex_ttm"]
     return tabla
 
 
-def resumen_por_etapa(m):
-    """Suma por etapa de ingresos, flujo operativo, capex y flujo libre, y cuánto del capex cubrió la operación.
+def resumen_por_etapa(m, inicio=None, fin=None):
+    """Suma por etapa (dentro del periodo elegido) de ingresos, flujo operativo, capex y flujo libre, y cuánto del capex cubrió la operación.
 
     La cobertura queda vacía cuando la operación consumió caja (flujo operativo no positivo).
     """
-    d = m.df.copy()
+    d = m.df.loc[inicio:fin].copy()
     d["etapa"] = [etapa_de(f) for f in d.index]
     tabla = d.groupby("etapa")[["ingresos_totales", "flujo_operativo", "capex", "utilidad_neta"]].sum(min_count=1)
     tabla["flujo_libre"] = tabla["flujo_operativo"] - tabla["capex"]
@@ -250,3 +253,116 @@ def escala(m):
         "id_ingresos": m.caja_ttm["id_ingresos"],
         "rotacion_activos": m.eficiencia["rotacion_activos"],
     }).dropna(subset=["ingresos_ttm"])
+
+
+# ---------------------------------------------------------------- reglas de los hallazgos
+REGLAS = [
+    ("H1", "Las ventas crecen, pero el margen operativo baja",
+     f"Ingresos de 12 meses > 0% y margen operativo con una caída de al menos {UMBRAL_H1_PP} puntos frente a hace 4 trimestres."),
+    ("H2", "La ganancia no se convierte en efectivo",
+     "Flujo operativo / utilidad neta (12 meses) menor que 1, solo con utilidad neta positiva."),
+    ("H3", "El rendimiento para el accionista (ROE) cambió mucho",
+     f"El ROE cambia al menos {UMBRAL_H3_PP} punto frente a hace 4 trimestres; se atribuye al factor DuPont con mayor cambio."),
+    ("H4", "Se está invirtiendo mucho más en capacidad",
+     f"Capex / ingresos (12 meses) sube al menos {UMBRAL_H4_PP} punto frente a hace 4 trimestres."),
+]
+
+
+# ---------------------------------------------------------------- capítulo 4: análisis financieros
+def vertical_resultados(m):
+    """Estado de resultados como porcentaje de los ingresos (12 meses)."""
+    ingresos = m.ttm["ingresos_totales"]
+    tabla = pd.DataFrame({
+        "Costo de ventas": m.ttm["costo_ventas"] / ingresos,
+        "Investigación y desarrollo": m.ttm["gastos_id"] / ingresos,
+        "Ventas y administración": m.ttm["gastos_venta_admin"] / ingresos,
+        "Utilidad operativa": m.ttm["utilidad_operativa"] / ingresos,
+    })
+    tabla["Otros conceptos"] = 1 - tabla.sum(axis=1, skipna=False)
+    return tabla.dropna()
+
+
+def vertical_balance(m):
+    """Composición del activo y de su financiamiento como porcentaje del activo total."""
+    d = m.df
+    activo = d["activo_total"]
+    resultado = pd.DataFrame({
+        "Efectivo e inversiones": d["efectivo_e_inversiones"] / activo,
+        "Cuentas por cobrar": d["cuentas_por_cobrar"] / activo,
+        "Inventarios": d["inventarios"] / activo,
+        "Otros activos circulantes": (d["activo_circulante"] - d["efectivo_e_inversiones"]
+                                      - d["cuentas_por_cobrar"] - d["inventarios"]) / activo,
+        "Activos de largo plazo": (activo - d["activo_circulante"]) / activo,
+    }).dropna()
+    financiamiento_ = pd.DataFrame({
+        "Pasivo de corto plazo": d["pasivo_circulante"] / activo,
+        "Pasivo de largo plazo": (d["pasivo_total"] - d["pasivo_circulante"]) / activo,
+        "Capital contable": d["capital_contable"] / activo,
+        "Participaciones redimibles y otros": (activo - d["pasivo_total"] - d["capital_contable"]) / activo,
+    }).dropna()
+    return resultado, financiamiento_
+
+
+def indice_base(m, anio):
+    """Series anuales (cierre de diciembre) en índice con base 100 en `anio`."""
+    cierre = m.df[m.df.index.month == 12]
+    ttm = m.ttm[m.ttm.index.month == 12]
+    series = pd.DataFrame({
+        "Ventas": ttm["ingresos_totales"],
+        "Activo total": cierre["activo_total"],
+        "Capital contable": cierre["capital_contable"],
+        "Inventarios": cierre["inventarios"],
+        "Cuentas por cobrar": cierre["cuentas_por_cobrar"],
+    })
+    series.index = series.index.year
+    if anio not in series.index:
+        return series.iloc[0:0]
+    base = series.loc[anio]
+    indice = series.loc[anio:] / base.where(base > 0) * 100
+    return indice.dropna(how="all")
+
+
+def liquidez_y_deuda(m):
+    """Razones de liquidez y de apalancamiento por trimestre."""
+    d = m.df
+    deuda_cobertura = (m.ttm["utilidad_operativa"] / m.ttm["gastos_intereses"]).where(m.ttm["gastos_intereses"] > 0)
+    return pd.DataFrame({
+        "razon_circulante": d["activo_circulante"] / d["pasivo_circulante"],
+        "prueba_acida": (d["activo_circulante"] - d["inventarios"]) / d["pasivo_circulante"],
+        "efectivo_sobre_pasivo_corto": d["efectivo_e_inversiones"] / d["pasivo_circulante"],
+        "pasivo_sobre_activo": d["pasivo_total"] / d["activo_total"],
+        "deuda_sobre_capital": (d["deuda_total"] / d["capital_contable"]).where(d["capital_contable"] > 0),
+        "deuda_neta": d["deuda_total"] - d["efectivo_e_inversiones"],
+        "cobertura_intereses": deuda_cobertura,
+    })
+
+
+def capital_de_trabajo(m):
+    """Capital de trabajo y ciclo operativo (días de inventario + días de cobro)."""
+    d = m.df
+    tabla = pd.DataFrame({
+        "capital_trabajo": d["activo_circulante"] - d["pasivo_circulante"],
+        "dias_inventario": m.eficiencia["dias_inventario"],
+        "dias_cobro": m.eficiencia["dias_cobro"],
+    })
+    tabla["ciclo_operativo"] = tabla["dias_inventario"] + tabla["dias_cobro"]
+    return tabla
+
+
+def dupont_atribucion(m, fecha_ini, fecha_fin):
+    """Cuánto del cambio del ROE entre dos fechas aporta cada factor (reparto proporcional a los logaritmos)."""
+    factores = pd.DataFrame({
+        "Margen neto": m.rent_ttm["margen_neto"],
+        "Rotación de activos": m.eficiencia["rotacion_activos"],
+        "Multiplicador de capital": m.eficiencia["multiplicador_capital"],
+    })
+    roe = m.eficiencia["roe"]
+    if pd.isna(roe.get(fecha_ini)) or pd.isna(roe.get(fecha_fin)) or roe[fecha_ini] <= 0 or roe[fecha_fin] <= 0:
+        return None
+    logs = np.log(factores.loc[fecha_fin] / factores.loc[fecha_ini])
+    cambio = roe[fecha_fin] - roe[fecha_ini]
+    if logs.abs().sum() == 0:
+        return None
+    aporte = logs / logs.sum() * cambio if logs.sum() != 0 else logs * 0
+    return {"roe_ini": roe[fecha_ini], "roe_fin": roe[fecha_fin], "cambio": cambio,
+            "factores_ini": factores.loc[fecha_ini], "factores_fin": factores.loc[fecha_fin], "aporte": aporte}

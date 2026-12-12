@@ -26,6 +26,14 @@ def mostrar(m, o):
     for codigo, frase in encontrados:
         st.info(f"**{codigo}** · {frase}" if o.experto else frase)
 
+    with st.expander("¿Por qué veo estos mensajes?"):
+        st.write("La app revisa cuatro reglas automáticas comparando los últimos 12 meses con los de hace un año. "
+                 "Solo se muestran las que se cumplen.")
+        for codigo, titulo, regla in metricas.REGLAS:
+            st.markdown(f"- **{codigo}. {titulo}.**" + (f" {regla}" if o.experto else ""))
+        if not o.experto:
+            st.caption("Activa el modo experto para ver la regla exacta y sus umbrales.")
+
     previa = m.df.index[posicion - 4] if posicion >= 4 else None
 
     def antes(tabla, columna):

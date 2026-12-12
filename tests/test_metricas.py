@@ -91,3 +91,42 @@ def test_cobertura_vacia_si_la_operacion_consume_caja(resultados):
 def test_eventos_tienen_fuente():
     eventos = pd.read_csv(RUTA_CSV.parent / "linea_de_tiempo.csv")
     assert eventos["fuente"].str.startswith("http").all()
+
+
+def test_vertical_resultados_suma_cien_por_ciento(resultados):
+    tabla = metricas.vertical_resultados(resultados)
+    assert (tabla.sum(axis=1) - 1).abs().max() == pytest.approx(0, abs=1e-9)
+    assert abs(tabla["Otros conceptos"]).max() < 0.02
+
+
+def test_vertical_balance_suma_cien_por_ciento(resultados):
+    activos, fuentes = metricas.vertical_balance(resultados)
+    assert (activos.sum(axis=1) - 1).abs().max() == pytest.approx(0, abs=1e-9)
+    assert (fuentes.sum(axis=1) - 1).abs().max() == pytest.approx(0, abs=1e-9)
+
+
+def test_indice_base_vale_cien_en_el_ano_base(resultados):
+    indice = metricas.indice_base(resultados, 2015)
+    assert indice.loc[2015, "Ventas"] == pytest.approx(100)
+    assert indice.index.min() == 2015
+
+
+def test_atribucion_dupont_suma_el_cambio_del_roe(resultados):
+    fecha_ini, fecha_fin = pd.Timestamp("2022-09-30"), pd.Timestamp("2026-09-30")
+    r = metricas.dupont_atribucion(resultados, fecha_ini, fecha_fin)
+    assert r["aporte"].sum() == pytest.approx(r["cambio"])
+
+
+def test_atribucion_dupont_vacia_con_roe_negativo(resultados):
+    assert metricas.dupont_atribucion(resultados, pd.Timestamp("2015-12-31"), pd.Timestamp("2026-09-30")) is None
+
+
+def test_financiamiento_respeta_el_periodo(resultados):
+    tabla = metricas.financiamiento(resultados, pd.Timestamp("2020-03-31"), pd.Timestamp("2022-12-31"))
+    assert tabla.index.min() == pd.Timestamp("2020-03-31")
+    primer = resultados.df.loc["2020-03-31"]
+    assert tabla["feo_acum"].iloc[0] == pytest.approx(primer["flujo_operativo"])
+
+
+def test_cada_regla_tiene_su_hallazgo():
+    assert [c for c, _, _ in metricas.REGLAS] == ["H1", "H2", "H3", "H4"]
