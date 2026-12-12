@@ -18,6 +18,7 @@ Cada capítulo responde una pregunta y vive en `capitulos/<nombre>.py` con una f
 | 7. Los análisis financieros | ¿Qué dice cada análisis clásico y qué no puede decir? |
 | 8. Tesla frente a sus pares | ¿Lo que se ve en Tesla es normal en el sector? |
 | 9. Matriz de riesgos | ¿Qué riesgos pesan más y qué dato vigilar? |
+| 10. Valuación y escenarios | ¿Qué paga el mercado y qué tendría que pasar para justificarlo? |
 | Laboratorio | ¿Cómo se comporta cualquier métrica? |
 
 ## Dos niveles de lectura
@@ -64,3 +65,6 @@ El capítulo 8 compara cinco razones sobre ventas de Tesla con GM, Ford, Rivian 
 El capítulo 9 toma ocho hechos adversos del capítulo 3 (`ref` en `data/riesgos.json`), hereda su impacto y sus fuentes, y les asigna una probabilidad (baja, media, alta o ya presente) y un indicador a vigilar. La probabilidad es un criterio del análisis. Puntaje = impacto (1 a 3) × probabilidad (1 a 4). `tests/test_riesgos.py` comprueba que cada referencia exista y que los valores sean válidos.
 
 En la primera descarga, la cobertura mostró tres huecos que se corrigieron: Tesla no tenía ingresos (la columna se llamaba distinto), Ford cambió de etiqueta de ingresos en 2025 y de utilidad neta en 2019, 2020 y 2025. `actualizar_pares.py` ahora combina varias etiquetas año por año. General Motors no publica su gasto en I+D con una etiqueta de la SEC, por lo que queda vacío. `data/pares_anuales.csv` se versiona para que la app funcione sin descargar nada.
+
+## Valuación y escenarios
+El capítulo 10 usa la cotización diaria (datos públicos de mercado, sin clave, descargados con `actualizar_precio.py` desde Stooq o, si falla, Yahoo Finance) y las acciones en circulación que Tesla declara a la SEC. Con las cifras de los últimos 12 meses calcula capitalización, valor de empresa y múltiplos. La parte central es una cuenta inversa: dado un margen neto y un múltiplo precio/utilidad dentro de N años y una tasa de descuento, cuánto tienen que crecer las ventas cada año para que el precio de hoy se justifique (fórmula exacta en `valuacion.py`). Los tres escenarios son supuestos ilustrativos y editables, no pronósticos. No incluye datos de ninguna cuenta de corretaje. Si los archivos de precio no existen, el capítulo avisa cómo generarlos.
