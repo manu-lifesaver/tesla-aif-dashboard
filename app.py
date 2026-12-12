@@ -4,13 +4,14 @@ from pathlib import Path
 import streamlit as st
 
 import metricas
-from capitulos import analisis, escala, financiamiento, historia, inicio, laboratorio, entorno, modelo, negocio, pares, riesgos, valuacion, mercado
+from capitulos import analisis, escala, financiamiento, historia, inicio, laboratorio, entorno, modelo, negocio, pares, riesgos, resumen, valuacion, mercado
 from capitulos.comun import Opciones
 
 RUTA_CSV = Path(__file__).parent / "data" / "estados_financieros_trimestrales.csv"
 
 CAPITULOS = {
     "Inicio": inicio,
+    "Resumen ejecutivo": resumen,
     "1. La historia": historia,
     "2. Cómo cambió el modelo de negocio": modelo,
     "3. Entorno externo y estructura del sector": entorno,
@@ -58,7 +59,7 @@ CAPITULOS[capitulo].mostrar(m, opciones)
 st.divider()
 with st.expander("Limitaciones de los datos"):
     st.markdown(
-        "- Tesla combina varios negocios, así que esta versión la compara **con su propia historia**, no con otras empresas.\n"
+        "- Tesla combina varios negocios; la mayor parte de la app la compara con su propia historia y solo el capítulo 8 la pone junto a otras empresas.\n"
         "- Los datos de 2010 y principios de 2011 son parciales; la deuda total tiene huecos en varios años.\n"
         "- El EBITDA usa solo la depreciación de propiedades, planta y equipo, por lo que es conservador.\n"
         "- Las cifras por segmento (automotriz, energía) no están disponibles en esta versión.\n"

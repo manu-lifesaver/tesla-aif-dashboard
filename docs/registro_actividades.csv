@@ -20,3 +20,4 @@ fecha,ventana,actividad,area_babok,horas,tipo_horas,evidencia
 2026-12-11,21:26-21:38,Valuación descriptiva: múltiplos crecimiento requerido y escenarios editables,Análisis estratégico,0.15,medida,valuacion.py; capitulos/valuacion.py; actualizar_precio.py
 2026-12-11,21:32-21:42,Investigación de mercado por rama y capítulo con cuotas de Tesla,Análisis estratégico,0.15,medida,data/mercado.json; mercado.py; capitulos/mercado.py
 2026-12-11,21:44-21:52,Automatización de la cotización con GitHub Actions,Planeación y monitoreo del análisis,0.1,medida,.github/workflows/actualizar_precio.yml; actualizar_precio.py
+2026-12-11,21:55-22:10,Resumen ejecutivo con cifras calculadas y conclusiones,Análisis estratégico,0.25,medida,resumen.py; capitulos/resumen.py; tests/test_resumen.py

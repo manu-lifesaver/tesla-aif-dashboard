@@ -9,6 +9,7 @@ Cada capítulo responde una pregunta y vive en `capitulos/<nombre>.py` con una f
 | Capítulo | Pregunta |
 |---|---|
 | Inicio | ¿Qué es lo más importante hoy? |
+| Resumen ejecutivo | ¿Qué se concluye de todo el análisis? |
 | 1. La historia | ¿Cómo se transformó Tesla? |
 | 2. Cómo cambió el modelo de negocio | ¿Qué parte del negocio cambió en cada etapa? |
 | 3. Entorno externo y estructura del sector | ¿Qué fuerzas externas y del sector presionan o favorecen a Tesla? |
@@ -75,3 +76,6 @@ El capítulo 11 (`data/mercado.json`) da, para cada rama del capítulo 4, dos o 
 
 ## Actualización automática de la cotización
 El flujo `.github/workflows/actualizar_precio.yml` corre de lunes a viernes a las 22:30 UTC (después del cierre de Nueva York, con o sin horario de verano) y también a mano desde la pestaña Actions. Instala pandas y requests, ejecuta `actualizar_precio.py` y, si `data/precio_tsla.csv` cambió, lo sube con un commit del bot de GitHub. Solo toca datos públicos de mercado; no usa claves ni secretos. Las acciones en circulación (`data/acciones_tsla.json`) cambian cada trimestre y se actualizan en local con `actualizar_datos.py` y `actualizar_precio.py`, porque los datos crudos de la SEC no se versionan. Si el servicio de Render tiene el despliegue automático activo, cada commit del bot lo vuelve a desplegar con la cotización nueva.
+
+## Resumen ejecutivo
+Es el primer capítulo después de la portada y se escribió al final. No lleva número para no renumerar los demás. Cada cifra sale de `resumen.py`, que reutiliza `metricas`, `pares`, `riesgos`, `valuacion` y `mercado`; ningún número está escrito a mano, así que el texto se mantiene correcto cuando cambian los datos (los bloques de pares y valuación avisan si falta su CSV). Estructura: tres cifras clave, siete bloques (qué pasó, cómo se pagó el crecimiento, economías de escala, pares, riesgos, qué exige la cotización y dónde juega Tesla), conclusiones y un desplegable con límites y siguientes pasos. Es descriptivo: la valuación se presenta como los supuestos que exige la cotización, no como un pronóstico. `tests/test_resumen.py` comprueba la coherencia de las cifras con sus módulos de origen.

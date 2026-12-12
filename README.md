@@ -7,6 +7,7 @@ _Pendiente: URL de Render._
 
 ## Qué incluye
 - **Inicio:** hallazgos automáticos y cifras clave de los últimos 12 meses.
+- **Resumen ejecutivo:** una página con lo esencial de los once capítulos (historia, financiamiento, escala, pares, riesgos, valuación y mercado), con cifras calculadas por la propia app, y las conclusiones.
 - **1. La historia:** ventas en escala logarítmica, cinco etapas y 11 hechos estratégicos, cada uno con su fuente.
 - **2. Cómo cambió el modelo de negocio:** el Business Model Canvas de Tesla (nueve bloques) rellenado en cada una de las cinco etapas, con lo que es nuevo, lo que cambia y lo que se mantiene, una matriz de cambios entre etapas y las fuentes de cada celda; junto a cada canvas, las cifras financieras de la etapa.
 - **3. Entorno externo y estructura del sector:** el entorno de Tesla en seis factores (PESTEL: político, económico, social, tecnológico, ecológico y legal), cada hecho clasificado como amenaza, oportunidad o efecto mixto con su impacto, y las cinco fuerzas de Porter con su intensidad y la evidencia de cada una.
@@ -29,6 +30,7 @@ _Pendiente: URL de Render._
 - `actualizar_pares.py`: descarga de la SEC los 10-K de GM, Ford, Rivian y Lucid y arma `data/pares_anuales.csv` (`python actualizar_pares.py`).
 - `.github/workflows/actualizar_precio.yml`: GitHub Actions actualiza la cotización cada día hábil después del cierre de EE. UU. y sube el CSV solo si cambió.
 - `actualizar_precio.py`: descarga la cotización pública de Tesla y las acciones en circulación (`python actualizar_precio.py`); escribe `data/precio_tsla.csv` y `data/acciones_tsla.json`.
+- `resumen.py`: reúne las cifras del resumen ejecutivo reutilizando los demás módulos.
 - `mercado.py`: lee `data/mercado.json` (tamaño de mercado por rama y cuotas de Tesla) y calcula los porcentajes.
 - `valuacion.py`: múltiplos, crecimiento requerido y escenarios.
 - `riesgos.py`: une `data/riesgos.json` con el impacto y las fuentes del entorno y calcula el puntaje de cada riesgo.
