@@ -3,7 +3,9 @@
 Aplicación web (Streamlit) que cuenta cómo ha cambiado Tesla desde 2010 a partir de sus estados financieros públicos, y que sirve de primer acercamiento al análisis de la información financiera. Es un análisis descriptivo y educativo: no es una recomendación de compra o venta.
 
 ## Enlace a la aplicación
-_Pendiente: URL de Render._
+**App en línea:** https://tesla-aif-dashboard.onrender.com/
+
+_Está en el plan gratuito de Render: si lleva un rato sin visitas, la primera carga puede tardar cerca de un minuto._
 
 ## Qué incluye
 - **Inicio:** hallazgos automáticos y cifras clave de los últimos 12 meses.
