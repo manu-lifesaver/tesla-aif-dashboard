@@ -10,8 +10,10 @@ Cada capítulo responde una pregunta y vive en `capitulos/<nombre>.py` con una f
 |---|---|
 | Inicio | ¿Qué es lo más importante hoy? |
 | 1. La historia | ¿Cómo se transformó Tesla? |
-| 2. Cómo se financió el crecimiento | ¿De dónde salió el dinero para crecer? |
-| 3. Economías de escala | ¿Al vender más, cada dólar vendido cuesta menos? |
+| 2. Negocio, competencia y riesgos | ¿Cómo gana dinero, contra quién compite y qué puede salir mal? |
+| 3. Cómo se financió el crecimiento | ¿De dónde salió el dinero para crecer? |
+| 4. Economías de escala | ¿Al vender más, cada dólar vendido cuesta menos? |
+| 5. Los análisis financieros | ¿Qué dice cada análisis clásico y qué no puede decir? |
 | Laboratorio | ¿Cómo se comporta cualquier métrica? |
 
 ## Dos niveles de lectura
@@ -37,5 +39,8 @@ La app detecta el tema claro u oscuro y ajusta fondo y textos de las gráficas.
 - Las lecturas automáticas se redactan con cautela: una correlación o una coincidencia es una pista, no una causa.
 - Todo es descriptivo: sin recomendaciones de compra o venta.
 
+## Datos cualitativos
+El capítulo 2 no sale de los estados financieros sino de `data/negocio.json`: ramas, rivales, FODA y segmentos anuales. Cada dato lleva su enlace, el texto del enlace es el sitio que lo publicó y `tests/test_negocio.py` comprueba que todos tengan fuente y que los segmentos sumen los ingresos del CSV. La «madurez» de cada rama es una clasificación propia, y se dice así en la app.
+
 ## Pendiente
-Capítulo 4 (análisis financieros uno por uno), capítulos 5 y 6 (escenarios y valuación con precio), despliegue en Render y actualización automática de los datos.
+Comparativo financiero con pares (empresas que reportan a la SEC), escenarios y valuación con precio, despliegue en Render y actualización automática de los datos.

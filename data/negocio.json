@@ -1,0 +1,432 @@
+{
+ "actualizado": "2026-12-11",
+ "segmentos_fuente": "https://app.edgar.tools/companies/TSLA/disclosures/segments",
+ "segmentos": [
+  {
+   "anio": 2023,
+   "segmento": "Automotriz",
+   "ingresos": 90738,
+   "costo": 74219,
+   "utilidad_bruta": 16519
+  },
+  {
+   "anio": 2024,
+   "segmento": "Automotriz",
+   "ingresos": 87604,
+   "costo": 72794,
+   "utilidad_bruta": 14810
+  },
+  {
+   "anio": 2025,
+   "segmento": "Automotriz",
+   "ingresos": 82056,
+   "costo": 68764,
+   "utilidad_bruta": 13292
+  },
+  {
+   "anio": 2023,
+   "segmento": "Energía",
+   "ingresos": 6035,
+   "costo": 4894,
+   "utilidad_bruta": 1141
+  },
+  {
+   "anio": 2024,
+   "segmento": "Energía",
+   "ingresos": 10086,
+   "costo": 7446,
+   "utilidad_bruta": 2640
+  },
+  {
+   "anio": 2025,
+   "segmento": "Energía",
+   "ingresos": 12771,
+   "costo": 8969,
+   "utilidad_bruta": 3802
+  }
+ ],
+ "lineas_2025_fuente": "https://finance.yahoo.com/news/tesla-revenue-slips-2025-energy-163645200.html",
+ "lineas_2025": [
+  {
+   "linea": "Venta de vehículos",
+   "ingresos": 65820,
+   "segmento": "Automotriz"
+  },
+  {
+   "linea": "Créditos regulatorios",
+   "ingresos": 1990,
+   "segmento": "Automotriz"
+  },
+  {
+   "linea": "Arrendamiento de vehículos",
+   "ingresos": 1710,
+   "segmento": "Automotriz"
+  },
+  {
+   "linea": "Servicios y otros",
+   "ingresos": 12530,
+   "segmento": "Automotriz"
+  },
+  {
+   "linea": "Energía (almacenamiento y solar)",
+   "ingresos": 12771,
+   "segmento": "Energía"
+  }
+ ],
+ "ramas": [
+  {
+   "clave": "autos",
+   "nombre": "Vehículos eléctricos",
+   "madurez": "Madura",
+   "que_es": "Diseña, fabrica, vende y arrienda coches eléctricos (Model 3, Model Y, Model S, Model X, Cybertruck) y vende créditos regulatorios a otros fabricantes.",
+   "como_gana": "Venta directa al cliente, arrendamiento y venta de créditos regulatorios. Es la fuente de casi tres cuartas partes de los ingresos.",
+   "en_estados": "Sí: es el segmento «Automotriz» de los reportes a la SEC.",
+   "estado": [
+    {
+     "texto": "En 2025 entregó 1,636,129 vehículos, 8.6% menos que en 2024: es la segunda caída anual seguida.",
+     "fuente": "https://www.whichcar.com.au/news/byd-overtakes-tesla-global-ev-sales"
+    },
+    {
+     "texto": "En el tercer trimestre de 2026 entregó 486,532 vehículos y los ingresos automotrices bajaron 3%; los créditos regulatorios cayeron de 417 a 113 millones de dólares.",
+     "fuente": "https://driveteslacanada.ca/news/tesla-q3-2026-earnings-results/"
+    }
+   ],
+   "vigilar": "Entregas por trimestre, margen bruto sin créditos regulatorios y si los modelos de menor costo frenan la caída.",
+   "rivales": [
+    {
+     "nombre": "BYD",
+     "dato": "Vendió 2.26 millones de coches 100% eléctricos en 2025 (+28%) y superó a Tesla por primera vez en el año completo.",
+     "fuente": "https://electrek.co/2026/01/02/byd-crushes-tesla-all-electric-sales-for-2025-secures-global-bev-crown/"
+    },
+    {
+     "nombre": "Geely",
+     "dato": "Sus ventas de coches eléctricos subieron más de 60% en 2025, hasta 1.29 millones, con mucho peso del mercado chino.",
+     "fuente": "https://insideevs.de/news/784493/elektroauto-weltmarkt-2025-konzerne/"
+    },
+    {
+     "nombre": "Grupo Volkswagen",
+     "dato": "Aumentó 32% sus ventas de coches eléctricos en 2025, hasta unas 983,000 unidades.",
+     "fuente": "https://insideevs.de/news/784493/elektroauto-weltmarkt-2025-konzerne/"
+    }
+   ]
+  },
+  {
+   "clave": "energia",
+   "nombre": "Generación y almacenamiento de energía",
+   "madurez": "En crecimiento",
+   "que_es": "Vende baterías para redes eléctricas y empresas (Megapack), baterías para casas (Powerwall) y paneles solares.",
+   "como_gana": "Venta e instalación de sistemas, y arrendamiento de parte de ellos. Cada proyecto es grande y se firma con meses de antelación.",
+   "en_estados": "Sí: es el segmento «Energía» de los reportes a la SEC.",
+   "estado": [
+    {
+     "texto": "En 2025 instaló 46.7 GWh (+49%). Sus ingresos subieron 27% a 12.8 mil millones de dólares, aunque el precio medio del Megapack bajó.",
+     "fuente": "https://www.energy-storage.news/tesla-energy-storage-deployments-jumped-in-crucial-ai-transformation-year-company-expects-margin-compression-in-2026/"
+    },
+    {
+     "texto": "Prevé empezar a producir Megapack 3 en una planta cerca de Houston, con capacidad de hasta 50 GWh al año.",
+     "fuente": "https://www.utilitydive.com/news/tesla-battery-storage-ev-samsung-lg/811266/"
+    },
+    {
+     "texto": "En el tercer trimestre de 2026 instaló 13.7 GWh.",
+     "fuente": "https://driveteslacanada.ca/news/tesla-q3-2026-earnings-results/"
+    }
+   ],
+   "vigilar": "GWh instalados, precio por MWh y margen bruto del segmento: la propia Tesla espera presión de márgenes por competencia de bajo costo.",
+   "rivales": [
+    {
+     "nombre": "BYD",
+     "dato": "Despachó más de 60 GWh en 2025 y pasó a ser el mayor integrador del mundo según Benchmark.",
+     "fuente": "https://electrek.co/2026/05/13/byd-surpasses-tesla-energy-storage-bess-benchmark-2025/"
+    },
+    {
+     "nombre": "Sungrow",
+     "dato": "Tiene alrededor de 9% del mercado mundial según Benchmark. Otro ranking lo coloca en segundo lugar: cada medición usa criterios distintos.",
+     "fuente": "https://electrek.co/2026/05/13/byd-surpasses-tesla-energy-storage-bess-benchmark-2025/"
+    },
+    {
+     "nombre": "Fluence",
+     "dato": "Es la única empresa occidental, además de Tesla, entre las diez primeras; tiene 4% del mercado.",
+     "fuente": "https://electrek.co/2026/05/13/byd-surpasses-tesla-energy-storage-bess-benchmark-2025/"
+    }
+   ]
+  },
+  {
+   "clave": "autonomia",
+   "nombre": "Conducción autónoma y robotaxis",
+   "madurez": "Etapa temprana",
+   "que_es": "Software de conducción asistida (FSD Supervisado) que se paga por suscripción, y un servicio de taxis sin conductor (Robotaxi) con un vehículo propio sin volante (Cybercab).",
+   "como_gana": "Hoy, suscripciones y compras del software FSD. En el futuro, tarifas por viaje en robotaxi y venta de Cybercab. La compra única de FSD se eliminó el 14 de febrero de 2026.",
+   "en_estados": "Solo en parte: FSD está dentro del segmento Automotriz; el robotaxi no tiene cifras separadas.",
+   "estado": [
+    {
+     "texto": "Cerró el tercer trimestre de 2026 con 1.74 millones de clientes de pago de FSD (+67% anual). Tesla cuenta como «suscripciones» también las compras únicas hechas antes de febrero de 2026.",
+     "fuente": "https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/"
+    },
+    {
+     "texto": "El Cybercab empezó a dar viajes en Austin el 3 de septiembre de 2026; las millas sin supervisión acumuladas rondan los 2 millones.",
+     "fuente": "https://teslanorth.com/2026/10/21/tesla-q3-2026-earnings/"
+    },
+    {
+     "texto": "La conducción sin supervisión en coches de clientes se retrasó, según el reporte del tercer trimestre, hasta mediados de 2027.",
+     "fuente": "https://thenextweb.com/news/tesla-q3-optimus-production-profit-cybercab"
+    }
+   ],
+   "vigilar": "Clientes de pago de FSD, millas sin supervisión y permisos regulatorios para operar sin conductor.",
+   "rivales": [
+    {
+     "nombre": "Waymo",
+     "dato": "Daba cerca de 500,000 viajes de pago por semana en marzo de 2026.",
+     "fuente": "https://www.gradually.ai/en/robotaxi-statistics/"
+    },
+    {
+     "nombre": "Baidu Apollo Go",
+     "dato": "Superaba los 22 millones de viajes acumulados en abril de 2026, en 27 ciudades.",
+     "fuente": "https://www.gradually.ai/en/robotaxi-statistics/"
+    }
+   ]
+  },
+  {
+   "clave": "carga",
+   "nombre": "Infraestructura de carga (Supercharger)",
+   "madurez": "Madura",
+   "que_es": "La red de cargadores rápidos de Tesla, hoy abierta también a coches de otras marcas que usan su conector.",
+   "como_gana": "Cobra por cada sesión de carga. Además, es un argumento de venta de sus coches.",
+   "en_estados": "Solo en parte: los ingresos están dentro de «servicios y otros», sin cifra separada.",
+   "estado": [
+    {
+     "texto": "A fin de 2025 tenía 8,182 estaciones y 77,682 conectores en el mundo.",
+     "fuente": "https://www.just-auto.com/news/tesla-2025-revenue-slips/"
+    },
+    {
+     "texto": "En Estados Unidos fue la red que más puertos sumó en 2025, casi 6,800.",
+     "fuente": "https://axios.com/2026/02/04/tesla-supercharger-ev-public-charging"
+    }
+   ],
+   "vigilar": "Conectores nuevos por trimestre y qué parte de la carga rápida del país se queda en la red propia.",
+   "rivales": [
+    {
+     "nombre": "Ionna",
+     "dato": "Red formada por ocho fabricantes (BMW, GM, Honda, Hyundai, Mercedes-Benz, Kia, Stellantis y Toyota) para construir cargadores rápidos.",
+     "fuente": "https://axios.com/2025/09/24/next-wave-ev-charging-infrastructure"
+    },
+    {
+     "nombre": "Electrify America",
+     "dato": "Red de Volkswagen, que también amplía su oferta.",
+     "fuente": "https://axios.com/2025/09/24/next-wave-ev-charging-infrastructure"
+    },
+    {
+     "nombre": "EVgo",
+     "dato": "Red asociada con GM, también en expansión.",
+     "fuente": "https://axios.com/2025/09/24/next-wave-ev-charging-infrastructure"
+    }
+   ]
+  },
+  {
+   "clave": "optimus",
+   "nombre": "Robótica humanoide (Optimus)",
+   "madurez": "Etapa temprana",
+   "que_es": "Un robot con forma humana pensado para tareas repetitivas o peligrosas en fábricas y, más adelante, en otros entornos.",
+   "como_gana": "Aún no genera ingresos. La idea es vender o arrendar robots y reutilizar el software y los chips de conducción autónoma.",
+   "en_estados": "No: no hay ingresos propios; su costo está mezclado en el gasto de investigación y desarrollo.",
+   "estado": [
+    {
+     "texto": "En el tercer trimestre de 2026 empezó a fabricar Optimus en líneas de alto volumen en Fremont; Tesla lo describe como «arranque inicial» y no publicó cifras de producción.",
+     "fuente": "https://xenospectrum.com/en/tesla-q3-2026-optimus-profit/"
+    },
+    {
+     "texto": "La dirección dijo que alcanzar 20,000 robots por semana tardará al menos un año. Es un objetivo, no un resultado.",
+     "fuente": "https://thenextweb.com/news/tesla-q3-optimus-production-profit-cybercab"
+    }
+   ],
+   "vigilar": "Unidades fabricadas y entregadas, precio de venta y primeros clientes externos.",
+   "rivales": [
+    {
+     "nombre": "Unitree",
+     "dato": "Envió más de 5,500 humanoides en 2025 y se presenta como el vendedor con más unidades.",
+     "fuente": "https://officechai.com/ai/top-humanoid-robot-companies-2026/"
+    },
+    {
+     "nombre": "Figure AI",
+     "dato": "Según el prospecto de Unitree, Figure y Agility enviaron unas 150 unidades cada una en 2025.",
+     "fuente": "https://interestingengineering.com/research/the-humanoid-robot-reality-check"
+    },
+    {
+     "nombre": "Boston Dynamics (Hyundai)",
+     "dato": "Presentó su Atlas eléctrico listo para producción en el CES de enero de 2026.",
+     "fuente": "https://ibtimes.com.au/top-10-best-humanoid-robot-manufacturers-2026-tesla-optimus-figure-ai-chinese-leaders-dominate-1865762"
+    }
+   ]
+  },
+  {
+   "clave": "chips",
+   "nombre": "Chips de inteligencia artificial",
+   "madurez": "Apoyo interno",
+   "que_es": "Procesadores propios para que los coches, los robotaxis y Optimus ejecuten sus redes neuronales sin depender de proveedores externos.",
+   "como_gana": "No vende chips. Busca bajar costos y ganar control sobre el hardware de sus productos de IA.",
+   "en_estados": "No: no hay ingresos propios; su costo está en investigación y desarrollo y en capex.",
+   "estado": [
+    {
+     "texto": "En abril de 2026 completó el diseño del chip AI5 y lo fabricará con Samsung (Texas) y TSMC (Arizona).",
+     "fuente": "https://www.techpowerup.com/348241/tesla-tapes-out-ai5-chip-in-partnership-with-tsmc-and-samsung"
+    },
+    {
+     "texto": "En agosto de 2025 cerró el equipo de su supercomputadora Dojo y concentró el esfuerzo en los chips AI5 y AI6.",
+     "fuente": "https://app.dealroom.co/news/note/tesla-s-new-ai-plan-post-dojo"
+    }
+   ],
+   "vigilar": "Calendario de producción de AI5 y AI6, y cuánto de los gastos de investigación y desarrollo se va a IA.",
+   "rivales": [
+    {
+     "nombre": "Nvidia",
+     "dato": "Ofrece a otros fabricantes una plataforma completa de conducción (DRIVE). Tesla dejó de usar sus chips en el coche desde 2019.",
+     "fuente": "https://finance.yahoo.com/news/elon-musk-drops-surprise-curveball-190300808.html"
+    },
+    {
+     "nombre": "Mobileye",
+     "dato": "Vende sistemas de asistencia a la conducción a muchos fabricantes (dato de un sitio secundario).",
+     "fuente": "https://www.techdogs.com/top-10-technology-rankings/top-10-autonomous-vehicle-companies"
+    }
+   ]
+  }
+ ],
+ "comparativos": {
+  "autos": {
+   "titulo": "Coches 100% eléctricos vendidos en 2025",
+   "unidad": "miles de unidades",
+   "datos": [
+    {
+     "nombre": "BYD",
+     "valor": 2257,
+     "fuente": "https://electrek.co/2026/01/02/byd-crushes-tesla-all-electric-sales-for-2025-secures-global-bev-crown/"
+    },
+    {
+     "nombre": "Tesla",
+     "valor": 1636,
+     "fuente": "https://www.whichcar.com.au/news/byd-overtakes-tesla-global-ev-sales"
+    },
+    {
+     "nombre": "Geely",
+     "valor": 1290,
+     "fuente": "https://insideevs.de/news/784493/elektroauto-weltmarkt-2025-konzerne/"
+    },
+    {
+     "nombre": "Grupo Volkswagen",
+     "valor": 983,
+     "fuente": "https://insideevs.de/news/784493/elektroauto-weltmarkt-2025-konzerne/"
+    }
+   ]
+  },
+  "energia": {
+   "titulo": "Almacenamiento de energía instalado en 2025",
+   "unidad": "GWh",
+   "datos": [
+    {
+     "nombre": "BYD",
+     "valor": 60,
+     "nota": "más de 60",
+     "fuente": "https://electrek.co/2026/05/13/byd-surpasses-tesla-energy-storage-bess-benchmark-2025/"
+    },
+    {
+     "nombre": "Tesla",
+     "valor": 46.7,
+     "fuente": "https://electrek.co/2026/05/13/byd-surpasses-tesla-energy-storage-bess-benchmark-2025/"
+    }
+   ]
+  }
+ },
+ "foda": {
+  "Fortalezas": [
+   {
+    "punto": "Mucha caja",
+    "evidencia": "Al cierre de 2025 tenía 44 mil millones de dólares en efectivo e inversiones y generó 6.2 mil millones de flujo libre en el año.",
+    "fuente": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf"
+   },
+   {
+    "punto": "Energía rentable y creciente",
+    "evidencia": "Sus ingresos pasaron de 6.0 a 12.8 mil millones entre 2023 y 2025 y su margen bruto de 18.9% a 29.8%.",
+    "fuente": "https://app.edgar.tools/companies/TSLA/disclosures/segments"
+   },
+   {
+    "punto": "Base de clientes de software",
+    "evidencia": "1.74 millones de clientes de pago de FSD al tercer trimestre de 2026, 67% más que un año antes.",
+    "fuente": "https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/"
+   },
+   {
+    "punto": "Red de carga propia",
+    "evidencia": "8,182 estaciones y 77,682 conectores a fin de 2025; fue la red que más puertos sumó en Estados Unidos.",
+    "fuente": "https://www.just-auto.com/news/tesla-2025-revenue-slips/"
+   }
+  ],
+  "Debilidades": [
+   {
+    "punto": "Autos en retroceso",
+    "evidencia": "Los ingresos automotrices bajaron 10% en 2025 y las entregas 8.6%, el segundo año de caída.",
+    "fuente": "https://finance.yahoo.com/news/tesla-revenue-slips-2025-energy-163645200.html"
+   },
+   {
+    "punto": "Menos ayuda de créditos regulatorios",
+    "evidencia": "En el tercer trimestre de 2026 recibió 113 millones por créditos, frente a 417 millones un año antes.",
+    "fuente": "https://driveteslacanada.ca/news/tesla-q3-2026-earnings-results/"
+   },
+   {
+    "punto": "Gasto creciente en apuestas nuevas",
+    "evidencia": "En el tercer trimestre de 2026 los gastos operativos subieron 39% por IA, chips y preparación de Optimus, y la utilidad neta bajó 43%.",
+    "fuente": "https://thenextweb.com/news/tesla-q3-optimus-production-profit-cybercab"
+   },
+   {
+    "punto": "Metas de pago ligadas a hitos de software",
+    "evidencia": "El paquete de compensación del director general incluye llegar a 10 millones de suscripciones de FSD, y Tesla cuenta también las compras únicas como suscripciones.",
+    "fuente": "https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/"
+   }
+  ],
+  "Oportunidades": [
+   {
+    "punto": "Demanda de almacenamiento",
+    "evidencia": "Las instalaciones mundiales de baterías para redes crecieron 51% en 2025, hasta unos 315 GWh en el año.",
+    "fuente": "https://electrek.co/2026/05/13/byd-surpasses-tesla-energy-storage-bess-benchmark-2025/"
+   },
+   {
+    "punto": "Ingresos recurrentes por software",
+    "evidencia": "Más de 75% de las entregas nuevas en Norteamérica incluyeron una suscripción de FSD en el tercer trimestre de 2026.",
+    "fuente": "https://fool.com/investing/2026/11/08/teslas-fsd-supervised-attach-rate-hit-75-on-new-ve"
+   },
+   {
+    "punto": "Robotaxi y Cybercab",
+    "evidencia": "El Cybercab empezó a dar viajes en Austin en septiembre de 2026: es un comienzo, todavía lejos de la escala de Waymo.",
+    "fuente": "https://teslanorth.com/2026/10/21/tesla-q3-2026-earnings/"
+   },
+   {
+    "punto": "Productos más asequibles",
+    "evidencia": "La carta a accionistas del primer trimestre de 2026 presenta la asequibilidad como ventaja competitiva de su gama.",
+    "fuente": "https://sec.gov/Archives/edgar/data/1318605/000162828026026551/exhibit991.htm"
+   }
+  ],
+  "Amenazas": [
+   {
+    "punto": "Fabricantes chinos en autos",
+    "evidencia": "BYD vendió 2.26 millones de coches eléctricos en 2025 frente a 1.64 millones de Tesla.",
+    "fuente": "https://electrek.co/2026/01/02/byd-crushes-tesla-all-electric-sales-for-2025-secures-global-bev-crown/"
+   },
+   {
+    "punto": "Competencia de bajo costo en almacenamiento",
+    "evidencia": "Los integradores chinos concentran 76% del mercado mundial y Tesla espera presión de márgenes en 2026.",
+    "fuente": "https://www.energy-storage.news/?p=104344"
+   },
+   {
+    "punto": "Robotaxi: rivales con ventaja",
+    "evidencia": "Un ranking de Axios (junio de 2026) coloca a Baidu, Pony.ai y WeRide por delante de Tesla en comercialización de robotaxis.",
+    "fuente": "https://axios.com/2026/06/17/robotaxi-rankings-waymo-china"
+   },
+   {
+    "punto": "Regulación y seguridad",
+    "evidencia": "FSD está bajo varias investigaciones y demandas por seguridad, y el Cybercab depende de permisos que varían por país y estado.",
+    "fuente": "https://insideevs.com/news/785765/tesla-fsd-subs-2025-finances/"
+   },
+   {
+    "punto": "Comercio y subsidios",
+    "evidencia": "Los créditos fiscales para coches eléctricos en Estados Unidos expiraron en 2025 y la carta del primer trimestre de 2026 habla de asegurar materiales ante un comercio más incierto.",
+    "fuente": "https://www.canberratimes.com.au/story/9144690/tesla-loses-global-electric-vehicle-crown-to-byd/"
+   }
+  ]
+ }
+}

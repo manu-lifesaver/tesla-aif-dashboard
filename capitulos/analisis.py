@@ -1,4 +1,4 @@
-"""Capítulo 4: los análisis financieros clásicos, uno por uno, aplicados a Tesla."""
+"""Capítulo 5: los análisis financieros clásicos, uno por uno, aplicados a Tesla."""
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -247,7 +247,7 @@ ANALISIS = {
 
 def mostrar(m, o):
     """Pestañas con cada análisis financiero, su explicación y su lectura sobre Tesla."""
-    st.header("4. Los análisis financieros, uno por uno")
+    st.header("5. Los análisis financieros, uno por uno")
     st.write("Los analistas usan un puñado de herramientas clásicas. Cada pestaña muestra una, para qué sirve, "
              "qué dice sobre Tesla y qué no puede decir. El periodo de la barra lateral se respeta en todas.")
     pestañas = st.tabs(list(ANALISIS))

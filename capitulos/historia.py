@@ -6,6 +6,7 @@ import plotly.express as px
 import streamlit as st
 
 import metricas
+import narrativa
 from capitulos.comun import ENTRA, estilo, sombrear_etapas, tinta, tinta_inversa
 from catalogo import texto_mil_m
 
@@ -51,13 +52,19 @@ def mostrar(m, o):
     for inicio, fin, nombre, idea in metricas.ETAPAS:
         with st.expander(f"{nombre} ({inicio[:4]}–{fin[:4]})", expanded=False):
             st.write(idea)
+            que_paso, que_significan = narrativa.narrativa(m, inicio, fin, nombre)
+            st.markdown("**Qué pasó**")
+            st.write(que_paso)
             if nombre in resumen.index:
                 fila = resumen.loc[nombre]
                 c1, c2, c3 = st.columns(3)
                 c1.metric("Ventas acumuladas (USD)", texto_mil_m(fila["ingresos_totales"]))
                 c2.metric("Utilidad neta acumulada (USD)", texto_mil_m(fila["utilidad_neta"]))
                 c3.metric("Efectivo libre acumulado (USD)", texto_mil_m(fila["flujo_libre"]))
-                st.caption("mil M = mil millones de dólares.")
+                st.caption("mil M = mil millones de dólares. Estas tres cifras se ajustan al periodo elegido en la barra lateral.")
+            st.markdown("**Qué significan las cifras**")
+            st.write(que_significan)
+            st.caption("El texto describe la etapa completa, sin importar el periodo elegido. «Efectivo libre» = efectivo de la operación menos capex.")
 
     st.subheader("Los hechos que explican las cifras")
     eventos = eventos[(eventos["fecha"] >= o.fecha_ini - pd.offsets.QuarterEnd(1)) & (eventos["fecha"] <= o.fecha_fin)
