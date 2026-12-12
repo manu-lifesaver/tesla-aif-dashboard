@@ -1,4 +1,4 @@
-"""Capítulo 5: economías de escala."""
+"""Capítulo 6: economías de escala."""
 import plotly.express as px
 import streamlit as st
 
@@ -24,7 +24,7 @@ OPCIONES = list(EVIDENCIA)
 
 def mostrar(m, o):
     """Relación entre el tamaño de las ventas y los márgenes o gastos por dólar vendido."""
-    st.header("5. Economías de escala: ¿qué dicen los datos?")
+    st.header("6. Economías de escala: ¿qué dicen los datos?")
     st.write(
         "Hay economía de escala cuando, al vender más, cada dólar vendido cuesta menos producirlo o "
         "administrarlo: los gastos fijos se reparten entre más unidades. En los estados financieros se "

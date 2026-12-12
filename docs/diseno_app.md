@@ -11,10 +11,11 @@ Cada capítulo responde una pregunta y vive en `capitulos/<nombre>.py` con una f
 | Inicio | ¿Qué es lo más importante hoy? |
 | 1. La historia | ¿Cómo se transformó Tesla? |
 | 2. Cómo cambió el modelo de negocio | ¿Qué parte del negocio cambió en cada etapa? |
-| 3. Negocio hoy, competencia y riesgos | ¿Cómo gana dinero, contra quién compite y qué puede salir mal? |
-| 4. Cómo se financió el crecimiento | ¿De dónde salió el dinero para crecer? |
-| 5. Economías de escala | ¿Al vender más, cada dólar vendido cuesta menos? |
-| 6. Los análisis financieros | ¿Qué dice cada análisis clásico y qué no puede decir? |
+| 3. Entorno externo y estructura del sector | ¿Qué fuerzas externas y del sector presionan o favorecen a Tesla? |
+| 4. Negocio hoy, competencia y riesgos | ¿Cómo gana dinero, contra quién compite y qué puede salir mal? |
+| 5. Cómo se financió el crecimiento | ¿De dónde salió el dinero para crecer? |
+| 6. Economías de escala | ¿Al vender más, cada dólar vendido cuesta menos? |
+| 7. Los análisis financieros | ¿Qué dice cada análisis clásico y qué no puede decir? |
 | Laboratorio | ¿Cómo se comporta cualquier métrica? |
 
 ## Dos niveles de lectura
@@ -50,3 +51,6 @@ El FODA se amplía con una matriz de estrategias (`estrategias` en el mismo JSON
 
 ## Pendiente
 Comparativo financiero con pares (empresas que reportan a la SEC), escenarios y valuación con precio, despliegue en Render y actualización automática de los datos.
+
+## Entorno y sector
+El capítulo 3 recoge 14 hechos del entorno en los seis factores del PESTEL y las cinco fuerzas de Porter (`data/entorno.json`). Cada hecho lleva efecto (amenaza, oportunidad o mixto), impacto, texto y fuentes https; cada fuerza lleva intensidad y evidencias. La clasificación es un criterio del análisis. `tests/test_entorno_sector.py` comprueba la estructura, los valores válidos y que toda afirmación tenga fuente.

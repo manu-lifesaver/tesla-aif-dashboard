@@ -1,4 +1,4 @@
-"""Capítulo 3: modelo de negocio, rivales por rama y riesgos (FODA con evidencia)."""
+"""Capítulo 4: modelo de negocio, rivales por rama y riesgos (FODA con evidencia)."""
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -204,7 +204,7 @@ def _estrategias(datos):
 
 def mostrar(m, o):
     """Capítulo de negocio: cómo gana dinero, ramas y rivales, y riesgos."""
-    st.header("3. Negocio hoy, competencia y riesgos")
+    st.header("4. Negocio hoy, competencia y riesgos")
     st.write(
         "Antes de los números conviene saber qué hace la empresa. Tesla ya no es solo una fabricante de coches: "
         "reúne seis negocios, de los cuales dos generan casi todos los ingresos y cuatro son apuestas en distintas etapas. "

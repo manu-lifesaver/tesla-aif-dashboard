@@ -1,0 +1,292 @@
+{
+ "actualizado": "2026-12-11",
+ "pestel": [
+  {
+   "factor": "Político",
+   "pregunta": "¿Qué deciden los gobiernos que cambia el negocio?",
+   "items": [
+    {
+     "titulo": "Fin del crédito fiscal federal para eléctricos en EE. UU.",
+     "texto": "El crédito de hasta 7,500 dólares terminó el 30 de septiembre de 2025. Según Cox Automotive, las ventas de eléctricos en EE. UU. cayeron casi 24% en el primer semestre de 2026 frente al mismo periodo de 2025, y Edmunds ubica su participación entre 5% y 6% de las ventas nuevas durante 2026.",
+     "efecto": "Amenaza",
+     "impacto": "Alto",
+     "fuentes": [
+      "https://www.opb.org/article/2026/09/30/one-year-after-the-end-of-the-ev-tax-credit-is-the-future-still-electric/",
+      "https://www.moneytalksnews.com/where-the-u-s-ev-market-stands-a-year-after-trump-ended-tax-credits/"
+     ]
+    },
+    {
+     "titulo": "Aranceles a los eléctricos chinos",
+     "texto": "EE. UU. subió a 100% el arancel a los eléctricos de origen chino, lo que cierra en la práctica ese mercado. La UE impuso derechos compensatorios de 17% a BYD, 18.8% a Geely y 35.3% a SAIC, y fijó a Tesla Shanghái una tasa individual propia. Protege a Tesla de la competencia directa en EE. UU., pero la expone a represalias y a tasas por exportar desde China.",
+     "efecto": "Mixto",
+     "impacto": "Medio",
+     "fuentes": [
+      "https://bruegel.org/analysis/rippling-out-bidens-tariffs-chinese-electric-vehicles-and-their-impact-europe",
+      "https://www.americanmanufacturing.org/blog/european-union-moves-forward-with-tariffs-on-chinese-electric-vehicles/",
+      "https://finance.yahoo.com/news/factbox-eu-tariffs-imports-china-115318401.html"
+     ]
+    },
+    {
+     "titulo": "Escrutinio regulatorio de FSD",
+     "texto": "La NHTSA elevó en marzo de 2026 a análisis de ingeniería la investigación de FSD, que cubre unos 3.2 millones de vehículos, y esa etapa puede terminar en un retiro del mercado (recall). Es el producto sobre el que Tesla apoya su apuesta de robotaxi.",
+     "efecto": "Amenaza",
+     "impacto": "Alto",
+     "fuentes": [
+      "https://www.cbtnews.com/?p=239412",
+      "https://www.aol.com/articles/tesla-faces-questions-cars-self-174616595.html"
+     ]
+    }
+   ]
+  },
+  {
+   "factor": "Económico",
+   "pregunta": "¿Qué pasa con precios, costos y dinero?",
+   "items": [
+    {
+     "titulo": "Desaparecen los créditos regulatorios",
+     "texto": "Tesla vendía a otros fabricantes créditos por cumplir normas de emisiones: 2,670 millones de dólares en 2024. Con 439 millones en el segundo trimestre de 2025 y 146 millones en el segundo de 2026, el ingreso casi se agotó. Es dinero que iba directo a la utilidad, y su pérdida pesa sobre el margen.",
+     "efecto": "Amenaza",
+     "impacto": "Alto",
+     "fuentes": [
+      "https://fortune.com/2025/06/10/tesla-revenue-regulatory-credits-senate-republican-budget-bill/",
+      "https://techcrunch.com/2025/07/23/tesla-profits-pulled-down-by-falling-ev-sales-and-regulatory-credits",
+      "https://moneywise.com/news/top-stories/tesla-carbon-credit-revenue-loss-trump-cafe-standards"
+     ]
+    },
+    {
+     "titulo": "Baterías más baratas",
+     "texto": "El precio promedio de un paquete de baterías bajó 8% en 2025, a 108 dólares por kWh, y en China es de 84. Abarata los coches y el almacenamiento de Tesla, pero también facilita la entrada y la competencia en precio de los rivales. En Norteamérica y Europa los paquetes cuestan 44% y 56% más que el promedio, por eso los eléctricos siguen siendo más caros allí.",
+     "efecto": "Mixto",
+     "impacto": "Alto",
+     "fuentes": [
+      "https://about.bnef.com/insights/clean-transport/lithium-ion-battery-pack-prices/",
+      "https://about.bnef.com/insights/clean-transport/new-record-lows-for-battery-prices/?nocache=1765526002"
+     ]
+    },
+    {
+     "titulo": "Financiamiento caro para el comprador",
+     "texto": "En el segundo trimestre de 2026 el préstamo promedio de un coche nuevo en EE. UU. fue de 43,610 dólares con una tasa de 6.35%. El pago mensual promedio de un eléctrico (692 dólares) es mayor que el de un híbrido (646).",
+     "efecto": "Amenaza",
+     "impacto": "Medio",
+     "fuentes": [
+      "https://www.automotiveworld.com/news/hybrid-share-of-us-new-vehicle-financing-hit-16-8-in-q2/"
+     ]
+    }
+   ]
+  },
+  {
+   "factor": "Social",
+   "pregunta": "¿Cómo cambian las preferencias y la imagen?",
+   "items": [
+    {
+     "titulo": "Imagen de marca en Europa",
+     "texto": "Las matriculaciones de Tesla en Europa cayeron 27.8% en 2025, a unas 235,000, y siguieron a la baja en enero de 2026. En el mismo periodo el mercado de eléctricos de la región creció. Statista lo relaciona, en parte, con el daño reputacional que atribuye a su director general.",
+     "efecto": "Amenaza",
+     "impacto": "Alto",
+     "fuentes": [
+      "https://electrek.co/2026/02/02/tesla-tsla-cant-find-bottom-europe-2026-brutal-decline/",
+      "https://statista.com/chart/34036/tesla-in-europe"
+     ]
+    },
+    {
+     "titulo": "Giro de los compradores hacia los híbridos",
+     "texto": "Los híbridos alcanzaron un récord de 16% de las ventas ligeras en EE. UU. en el segundo trimestre de 2026, frente a 6% de los eléctricos de batería. Influyen el alza de los combustibles por el conflicto con Irán y el fin de los subsidios.",
+     "efecto": "Amenaza",
+     "impacto": "Alto",
+     "fuentes": [
+      "https://gcn.com/hybrid-vehicles-grabbed-record-percent-new/21456/",
+      "https://gcn.com/hybrids-grabbed-record-percent-every-new/20651/",
+      "https://www.advisorperspectives.com/articles/2026/07/09/american-drivers-going-develop-hybrid-habit"
+     ]
+    }
+   ]
+  },
+  {
+   "factor": "Tecnológico",
+   "pregunta": "¿Qué cambia en las tecnologías que sustentan el negocio?",
+   "items": [
+    {
+     "titulo": "Conducción autónoma como nuevo negocio",
+     "texto": "En septiembre de 2026 Tesla empezó a cobrar viajes con el Cybercab en Austin. Si funciona, abre una línea de ingresos distinta de vender coches. Depende de que se cumplan la regulación y la seguridad.",
+     "efecto": "Oportunidad",
+     "impacto": "Alto",
+     "fuentes": [
+      "https://motor1.com/news/807353/tesla-cybercab-under-nhtsa-probe/"
+     ]
+    },
+    {
+     "titulo": "Almacenamiento estacionario más barato",
+     "texto": "El precio de los paquetes para almacenamiento bajó a 70 dólares por kWh en 2025 (45% menos que en 2024). Impulsa la demanda de Megapack y Powerwall, pero también presiona los precios que Tesla puede cobrar frente a fabricantes chinos de LFP.",
+     "efecto": "Mixto",
+     "impacto": "Medio",
+     "fuentes": [
+      "https://about.bnef.com/insights/clean-energy/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour-despite-rising-metal-prices-bloombergnef/"
+     ]
+    }
+   ]
+  },
+  {
+   "factor": "Ecológico",
+   "pregunta": "¿Qué empuja o frena la transición energética?",
+   "items": [
+    {
+     "titulo": "La UE suaviza su meta de 2035",
+     "texto": "En diciembre de 2025 la Comisión Europea propuso reducir de 100% a 90% el recorte de emisiones de los coches nuevos en 2035, y dejar espacio a híbridos y combustión. La propuesta aún debía negociarse con el Parlamento y el Consejo. Reduce el empuje regulatorio a favor de los eléctricos en Europa.",
+     "efecto": "Amenaza",
+     "impacto": "Medio",
+     "fuentes": [
+      "https://www.euronews.com/2025/12/16/eu-carmakers-to-comply-with-90-emissions-reduction-by-2035-as-full-combustion-engine-ban-s",
+      "https://www.spglobal.com/automotive-insights/en/blogs/2025/12/europe-shifts-into-reverse-on-eu-2035-ice-ban"
+     ]
+    },
+    {
+     "titulo": "Transición hacia electricidad renovable y almacenamiento",
+     "texto": "El Plan Maestro 3 de Tesla plantea electrificar el uso final de la energía y generar y almacenar electricidad de forma sostenible. Es una propuesta de la empresa, no un hecho de mercado, y sirve de base de su rama de energía.",
+     "efecto": "Oportunidad",
+     "impacto": "Medio",
+     "fuentes": [
+      "https://www.tesla.com/en_gb/master-plan-part-3"
+     ]
+    }
+   ]
+  },
+  {
+   "factor": "Legal",
+   "pregunta": "¿Qué normas y litigios condicionan al negocio?",
+   "items": [
+    {
+     "titulo": "Normas para coches sin volante",
+     "texto": "Tesla declaró que el Cybercab cumple por autocertificación las normas federales de seguridad (FMVSS), y la NHTSA abrió una revisión en septiembre de 2026. Si prevalece, le da ventaja sobre Zoox, cuyo robotaxi recibió una exención con tope de 2,500 vehículos al año. Si la NHTSA lo impugna, el despliegue podría frenarse.",
+     "efecto": "Mixto",
+     "impacto": "Alto",
+     "fuentes": [
+      "https://axios.com/2026/09/04/tesla-cybercab-nhtsa-regulatory",
+      "https://techcrunch.com/?p=3160851"
+     ]
+    },
+    {
+     "titulo": "Publicidad de Autopilot y FSD",
+     "texto": "El DMV de California acusó a Tesla de publicidad engañosa por los nombres Autopilot y Full Self-Driving. La empresa ya llama al sistema Full Self-Driving (Supervised). No verifiqué en esta revisión cómo terminó el caso.",
+     "efecto": "Amenaza",
+     "impacto": "Medio",
+     "fuentes": [
+      "https://techcrunch.com/?p=2374407",
+      "https://www.aol.com/articles/tesla-faces-questions-cars-self-174616595.html"
+     ]
+    }
+   ]
+  }
+ ],
+ "porter": [
+  {
+   "fuerza": "Rivalidad entre competidores",
+   "intensidad": "Alta",
+   "lectura": "Hay rivales de tamaño equivalente o mayor que compiten en precio. Tesla conserva liderazgo en EE. UU., pero ya no en el mundo.",
+   "evidencias": [
+    {
+     "texto": "En 2025 BYD vendió 2.25 millones de vehículos eléctricos, más que las 1.63 millones de entregas de Tesla. Tesla aún tenía 45% del mercado de eléctricos de EE. UU.",
+     "fuentes": [
+      "https://www.nationthailand.com/business/automobile/40060710"
+     ]
+    },
+    {
+     "texto": "Geely subió al cuarto lugar mundial duplicando su cuota a 6%, y Xiaomi pasó de 1% a 3%.",
+     "fuentes": [
+      "https://www.arenaev.com/global_ev_sales_hit_record_205_million_in_2025_with_byd_snatching_the_crown_from_tesla-news-5663.php"
+     ]
+    },
+    {
+     "texto": "En eléctricos e híbridos enchufables, BYD concentró 19% del mercado mundial de 2025, con una cuota que cayó 3.2 puntos.",
+     "fuentes": [
+      "https://autovista24.autovistagroup.com/news/which-brand-sold-the-most-evs-in-2025/"
+     ]
+    }
+   ]
+  },
+  {
+   "fuerza": "Poder de los proveedores",
+   "intensidad": "Media",
+   "lectura": "Las baterías están concentradas en pocos fabricantes chinos, pero Tesla es un cliente grande y puede negociar con varios.",
+   "evidencias": [
+    {
+     "texto": "CATL tuvo 39.2% de las baterías instaladas en eléctricos en 2025, y los fabricantes chinos juntos 70.4%.",
+     "fuentes": [
+      "https://www.electrive.com/2026/02/04/sne-research-catl-continues-to-dominate-global-battery-market",
+      "https://kr-asia.com/chinas-ev-battery-makers-widen-lead-to-over-70-global-share"
+     ]
+    },
+    {
+     "texto": "Panasonic, proveedor histórico de Tesla, tiene menos de 4% del mercado y pospuso la plena operación de su planta de Kansas por la caída de ventas de Tesla.",
+     "fuentes": [
+      "https://kr-asia.com/chinas-ev-battery-makers-widen-lead-to-over-70-global-share"
+     ]
+    }
+   ]
+  },
+  {
+   "fuerza": "Poder de los compradores",
+   "intensidad": "Alta",
+   "lectura": "Cambiar de marca cuesta poco y la oferta crece, por lo que el comprador presiona precio y financiamiento.",
+   "evidencias": [
+    {
+     "texto": "En la UE los eléctricos llegaron a 16.9% de las matriculaciones entre enero y noviembre de 2025, con más marcas entre las que elegir, mientras Tesla perdía volumen.",
+     "fuentes": [
+      "https://stocktwits.com/news-articles/markets/equity/tesla-eu-sales-slump-34-percent-in-november-as-byd-surges-ahead/cLepm0PREum"
+     ]
+    },
+    {
+     "texto": "El pago mensual de un eléctrico es mayor que el de un híbrido, y el comprador sensible al precio tiene esa alternativa.",
+     "fuentes": [
+      "https://www.automotiveworld.com/news/hybrid-share-of-us-new-vehicle-financing-hit-16-8-in-q2/"
+     ]
+    }
+   ]
+  },
+  {
+   "fuerza": "Amenaza de nuevos entrantes",
+   "intensidad": "Media",
+   "lectura": "Las barreras de escala, capital y aranceles protegen, pero marcas nuevas ganan cuota con rapidez, sobre todo de China.",
+   "evidencias": [
+    {
+     "texto": "Xiaomi triplicó su cuota mundial en un año, de 1% a 3%.",
+     "fuentes": [
+      "https://www.arenaev.com/global_ev_sales_hit_record_205_million_in_2025_with_byd_snatching_the_crown_from_tesla-news-5663.php"
+     ]
+    },
+    {
+     "texto": "Los aranceles de EE. UU. y los derechos de la UE frenan a los fabricantes chinos en esos mercados.",
+     "fuentes": [
+      "https://bruegel.org/analysis/rippling-out-bidens-tariffs-chinese-electric-vehicles-and-their-impact-europe",
+      "https://www.americanmanufacturing.org/blog/european-union-moves-forward-with-tariffs-on-chinese-electric-vehicles/"
+     ]
+    },
+    {
+     "texto": "Las baterías baratas reducen el costo de entrada.",
+     "fuentes": [
+      "https://about.bnef.com/insights/clean-transport/lithium-ion-battery-pack-prices/"
+     ]
+    }
+   ]
+  },
+  {
+   "fuerza": "Amenaza de productos sustitutos",
+   "intensidad": "Alta",
+   "lectura": "El híbrido ofrece parte del beneficio de un eléctrico sin depender de la carga, y gana terreno cuando el eléctrico se encarece.",
+   "evidencias": [
+    {
+     "texto": "Los híbridos alcanzaron 16% de las ventas ligeras de EE. UU. en el segundo trimestre de 2026, casi tres veces la participación de los eléctricos de batería (6%).",
+     "fuentes": [
+      "https://gcn.com/hybrid-vehicles-grabbed-record-percent-new/21456/",
+      "https://gcn.com/hybrids-grabbed-record-percent-every-new/20651/"
+     ]
+    },
+    {
+     "texto": "Los híbridos pasaron de 13% a 16.8% del financiamiento de coches nuevos en un año; los eléctricos bajaron de 9.2% a 8.2%.",
+     "fuentes": [
+      "https://www.automotiveworld.com/news/hybrid-share-of-us-new-vehicle-financing-hit-16-8-in-q2/"
+     ]
+    }
+   ]
+  }
+ ]
+}

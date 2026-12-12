@@ -12,3 +12,5 @@ fecha,ventana,actividad,area_babok,horas,tipo_horas,evidencia
 2026-12-11,20:51-21:03,Investigación de fuentes del Business Model Canvas por etapa,Elicitación y colaboración,0.05,por_commits,data/canvas.json
 2026-12-11,20:51-21:03,Business Model Canvas por etapa y matriz de cambios,Análisis estratégico,0.15,por_commits,capitulos/modelo.py
 2026-12-11,21:03-21:07,Registro de actividades por área del BABOK y documentación,Gestión del ciclo de vida de requisitos,0.1,por_commits,docs/registro_actividades.csv
+2026-12-11,21:08-21:15,Investigación de fuentes del entorno externo y del sector,Elicitación y colaboración,0.1,medida,data/entorno.json
+2026-12-11,21:08-21:15,Capítulo de entorno externo (PESTEL) y cinco fuerzas de Porter,Análisis estratégico,0.1,medida,capitulos/entorno.py; entorno_sector.py

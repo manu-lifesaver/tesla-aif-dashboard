@@ -1,4 +1,4 @@
-"""Capítulo 4: cómo las ventas y la deuda financiaron el crecimiento."""
+"""Capítulo 5: cómo las ventas y la deuda financiaron el crecimiento."""
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -9,7 +9,7 @@ from capitulos.comun import ENTRA, SALE, estilo, sombrear_etapas, tinta
 
 def mostrar(m, o):
     """Flujo operativo contra capex y cuánto de la inversión pagó la propia operación."""
-    st.header("4. Cómo se financió el crecimiento")
+    st.header("5. Cómo se financió el crecimiento")
     st.write(
         "Crecer cuesta dinero: fábricas, máquinas y baterías. La pregunta es de dónde salió. "
         "Si el efectivo que genera la operación alcanza para pagar las inversiones, la empresa "
