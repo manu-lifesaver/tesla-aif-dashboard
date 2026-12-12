@@ -186,3 +186,67 @@ def calibracion(m):
     fechas = m.ttm["ingresos_totales"].dropna().index
     codigos = [c for fecha in fechas for c, _ in hallazgos(m, fecha)]
     return pd.Series(codigos, dtype=str).value_counts().reindex(["H1", "H2", "H3", "H4"], fill_value=0)
+
+
+# ---------------------------------------------------------------- etapas de la historia
+# Etapas propuestas para ordenar la lectura de los datos (inicio, fin, nombre, idea central).
+ETAPAS = [
+    ("2010-01-01", "2012-12-31", "1. Probar la idea",
+     "Salida a bolsa, Roadster y primeras ventas; el negocio todavía consume caja."),
+    ("2013-01-01", "2016-12-31", "2. Del lujo al volumen",
+     "Model S y Model X; la empresa invierte en fábricas y baterías."),
+    ("2017-01-01", "2019-12-31", "3. Producción masiva",
+     "Model 3 y su rampa de producción: crecer sin quedarse sin efectivo."),
+    ("2020-01-01", "2023-12-31", "4. Escala global",
+     "Nuevas fábricas, más volumen y los márgenes más altos de su historia."),
+    ("2024-01-01", "2026-12-31", "5. Presión y apuestas nuevas",
+     "Menos crecimiento y márgenes a la baja; inversión en autonomía, robots y energía."),
+]
+
+
+def etapa_de(fecha):
+    """Nombre de la etapa a la que pertenece una fecha de cierre."""
+    for inicio, fin, nombre, _ in ETAPAS:
+        if pd.Timestamp(inicio) <= fecha <= pd.Timestamp(fin):
+            return nombre
+    return "Sin etapa"
+
+
+def financiamiento(m):
+    """Cómo se pagó el crecimiento: flujo operativo, capex, flujo libre y acumulados."""
+    d = m.df
+    tabla = pd.DataFrame({
+        "feo_ttm": m.ttm["flujo_operativo"],
+        "capex_ttm": m.ttm["capex"],
+        "fcf_ttm": m.ttm["flujo_operativo"] - m.ttm["capex"],
+        "feo_acum": d["flujo_operativo"].cumsum(),
+        "capex_acum": d["capex"].cumsum(),
+    })
+    tabla["fcf_acum"] = tabla["feo_acum"] - tabla["capex_acum"]
+    tabla["cobertura_capex_ttm"] = tabla["feo_ttm"] / tabla["capex_ttm"]
+    return tabla
+
+
+def resumen_por_etapa(m):
+    """Suma por etapa de ingresos, flujo operativo, capex y flujo libre, y cuánto del capex cubrió la operación.
+
+    La cobertura queda vacía cuando la operación consumió caja (flujo operativo no positivo).
+    """
+    d = m.df.copy()
+    d["etapa"] = [etapa_de(f) for f in d.index]
+    tabla = d.groupby("etapa")[["ingresos_totales", "flujo_operativo", "capex", "utilidad_neta"]].sum(min_count=1)
+    tabla["flujo_libre"] = tabla["flujo_operativo"] - tabla["capex"]
+    tabla["cobertura_capex"] = (tabla["flujo_operativo"] / tabla["capex"]).where(tabla["flujo_operativo"] > 0)
+    return tabla
+
+
+def escala(m):
+    """Ingresos de 12 meses frente a márgenes y gastos por dólar vendido (economías de escala)."""
+    return pd.DataFrame({
+        "ingresos_ttm": m.ttm["ingresos_totales"],
+        "margen_bruto": m.rent_ttm["margen_bruto"],
+        "margen_operativo": m.rent_ttm["margen_operativo"],
+        "gasto_vya_pct_ingresos": m.rent_ttm["gasto_vya_pct_ingresos"],
+        "id_ingresos": m.caja_ttm["id_ingresos"],
+        "rotacion_activos": m.eficiencia["rotacion_activos"],
+    }).dropna(subset=["ingresos_ttm"])

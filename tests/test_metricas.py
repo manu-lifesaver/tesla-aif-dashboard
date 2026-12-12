@@ -68,3 +68,26 @@ def test_tabla_metricas_cambia_entre_trimestral_y_ttm(resultados):
     assert list(con_ttm.columns) == list(sin_ttm.columns)
     fecha = pd.Timestamp("2026-09-30")
     assert con_ttm.loc[fecha, "margen_operativo"] != sin_ttm.loc[fecha, "margen_operativo"]
+
+
+def test_cada_trimestre_tiene_etapa(resultados):
+    etapas = {metricas.etapa_de(fecha) for fecha in resultados.df.index}
+    assert "Sin etapa" not in etapas
+    assert len(etapas) == 5
+
+
+def test_financiamiento_acumulado_coincide_con_la_suma(resultados):
+    final = metricas.financiamiento(resultados).iloc[-1]
+    assert final["feo_acum"] == pytest.approx(resultados.df["flujo_operativo"].sum())
+    assert final["fcf_acum"] == pytest.approx(final["feo_acum"] - final["capex_acum"])
+
+
+def test_cobertura_vacia_si_la_operacion_consume_caja(resultados):
+    resumen = metricas.resumen_por_etapa(resultados)
+    assert pd.isna(resumen.loc["1. Probar la idea", "cobertura_capex"])
+    assert resumen.loc["4. Escala global", "cobertura_capex"] > 1
+
+
+def test_eventos_tienen_fuente():
+    eventos = pd.read_csv(RUTA_CSV.parent / "linea_de_tiempo.csv")
+    assert eventos["fuente"].str.startswith("http").all()
