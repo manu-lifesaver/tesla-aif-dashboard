@@ -428,5 +428,167 @@
     "fuente": "https://www.canberratimes.com.au/story/9144690/tesla-loses-global-electric-vehicle-crown-to-byd/"
    }
   ]
+ },
+ "estrategias": {
+  "FO": [
+   {
+    "titulo": "Convertir la caja en capacidad de almacenamiento",
+    "combina": [
+     "F1",
+     "F2",
+     "O1"
+    ],
+    "estado": "En marcha",
+    "descripcion": "Financiar con recursos propios más producción de baterías para redes, donde la demanda crece y el margen es mayor que en autos.",
+    "vigilar": "GWh instalados por trimestre y capex sobre ventas.",
+    "evidencia": "Tesla prevé producir Megapack 3 cerca de Houston, con capacidad de hasta 50 GWh al año, además de la ya instalada en California y China.",
+    "fuente": "https://www.utilitydive.com/news/tesla-battery-storage-ev-samsung-lg/811266/"
+   },
+   {
+    "titulo": "Monetizar la base instalada con software recurrente",
+    "combina": [
+     "F3",
+     "O2"
+    ],
+    "estado": "En marcha",
+    "descripcion": "Cada coche vendido es un cliente potencial de software que se cobra mes a mes, con un costo marginal bajo.",
+    "vigilar": "Clientes de pago de FSD y su reparto entre compra única y suscripción.",
+    "evidencia": "Desde el 14 de febrero de 2026 FSD solo se vende por suscripción (99 USD al mes en Estados Unidos).",
+    "fuente": "https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/"
+   },
+   {
+    "titulo": "Usar la red de carga y la base de clientes como plataforma del robotaxi",
+    "combina": [
+     "F3",
+     "F4",
+     "O3"
+    ],
+    "estado": "Propuesta del análisis",
+    "descripcion": "Una flota de robotaxis necesita cargar y mantenerse en servicio. Una red propia y clientes que ya usan el software podrían abaratar el arranque en cada ciudad. Es una hipótesis: Tesla no ha publicado el costo de operar el servicio.",
+    "vigilar": "Ciudades con servicio, millas sin supervisión y viajes de pago."
+   }
+  ],
+  "DO": [
+   {
+    "titulo": "Compensar los autos con las líneas de mayor margen",
+    "combina": [
+     "D1",
+     "O1",
+     "O2"
+    ],
+    "estado": "En marcha",
+    "descripcion": "Si los autos retroceden, que energía y servicios pesen más en los ingresos amortigua la caída.",
+    "vigilar": "Peso de energía y servicios en los ingresos y margen bruto por segmento.",
+    "evidencia": "En 2025 la energía creció 27% y los servicios 19%, mientras los ingresos automotrices cayeron 10%.",
+    "fuente": "https://finance.yahoo.com/news/tesla-revenue-slips-2025-energy-163645200.html"
+   },
+   {
+    "titulo": "Relanzar el volumen con productos más asequibles",
+    "combina": [
+     "D1",
+     "O4"
+    ],
+    "estado": "Anunciado",
+    "descripcion": "Un coche de menor precio busca frenar la caída de entregas sin depender solo de descuentos.",
+    "vigilar": "Entregas por trimestre y margen bruto sin créditos regulatorios.",
+    "evidencia": "La carta a accionistas del primer trimestre de 2026 presenta la asequibilidad como una ventaja competitiva de su gama de vehículos.",
+    "fuente": "https://sec.gov/Archives/edgar/data/1318605/000162828026026551/exhibit991.htm"
+   },
+   {
+    "titulo": "Pasar de créditos regulatorios a ingresos recurrentes",
+    "combina": [
+     "D2",
+     "O2"
+    ],
+    "estado": "Propuesta del análisis",
+    "descripcion": "Los créditos dependen de normas y de lo que compran otros fabricantes; el software y la energía dependen de clientes propios. Sustituir uno por otro vuelve más predecible el ingreso.",
+    "vigilar": "Créditos regulatorios por trimestre y clientes de pago de FSD."
+   },
+   {
+    "titulo": "Condicionar el gasto en apuestas nuevas a hitos medibles",
+    "combina": [
+     "D3",
+     "O3",
+     "O4"
+    ],
+    "estado": "Propuesta del análisis",
+    "descripcion": "Liberar la inversión en Cybercab y Optimus por etapas (permisos, unidades producidas, primeros clientes) frena la subida de gastos sin renunciar a la oportunidad.",
+    "vigilar": "Investigación y desarrollo y capex sobre ventas (cuadro de indicadores de abajo)."
+   }
+  ],
+  "FA": [
+   {
+    "titulo": "Sostener la inversión con caja mientras la competencia presiona precios",
+    "combina": [
+     "F1",
+     "A1",
+     "A2"
+    ],
+    "estado": "Propuesta del análisis",
+    "descripcion": "La caja permite financiar inversión y tolerar márgenes bajos durante más tiempo. El riesgo es gastar esa ventaja bajando precios sin recuperar volumen.",
+    "vigilar": "Margen operativo y efectivo menos deuda (cuadro de indicadores de abajo)."
+   },
+   {
+    "titulo": "Diferenciarse por software frente a rivales que compiten con hardware",
+    "combina": [
+     "F3",
+     "A1"
+    ],
+    "estado": "En marcha",
+    "descripcion": "Si el precio y el hardware se igualan con los fabricantes chinos, el software de conducción puede ser lo que distinga al coche.",
+    "vigilar": "Proporción de entregas nuevas con FSD: superó 75% en Norteamérica en el tercer trimestre de 2026.",
+    "evidencia": "En la llamada del segundo trimestre de 2026 la dirección dijo que una de las razones principales por las que la gente se interesa por el coche es FSD.",
+    "fuente": "https://notateslaapp.com/news/4483/tesla-fsd-reaches-148-million-active-subscriptions"
+   },
+   {
+    "titulo": "Bajar el costo del almacenamiento con celdas propias",
+    "combina": [
+     "F2",
+     "A2"
+    ],
+    "estado": "En marcha",
+    "descripcion": "Frente a competidores de bajo costo, fabricar las celdas reduce la dependencia de proveedores y el precio por unidad.",
+    "vigilar": "Margen bruto del segmento de energía.",
+    "evidencia": "Un resumen de la llamada del tercer trimestre de 2026 menciona el inicio de entregas de Megapack con celdas LFP propias (fuente secundaria).",
+    "fuente": "https://stockhub.kr/en/insights/20261022-tsla-cy26q3-earnings-call"
+   }
+  ],
+  "DA": [
+   {
+    "titulo": "Escalonar el robotaxi según los permisos",
+    "combina": [
+     "D3",
+     "A3",
+     "A4"
+    ],
+    "estado": "Propuesta del análisis",
+    "descripcion": "Expandirse primero donde la regulación ya lo permite limita el gasto y el riesgo de seguridad mientras Waymo y Baidu avanzan.",
+    "vigilar": "Ciudades con permiso, millas sin supervisión y nuevas investigaciones."
+   },
+   {
+    "titulo": "Asegurar materiales y producción en cada región",
+    "combina": [
+     "D2",
+     "A5"
+    ],
+    "estado": "En marcha",
+    "descripcion": "Producir y abastecerse en la región donde se vende reduce la exposición a aranceles y al fin de subsidios.",
+    "vigilar": "Costo de ventas sobre ingresos y lo que se diga de aranceles en cada reporte.",
+    "evidencia": "La carta del primer trimestre de 2026 habla de asegurar el acceso a materiales y componentes en cada región, ante un comercio y una geopolítica más inciertos.",
+    "fuente": "https://sec.gov/Archives/edgar/data/1318605/000162828026026551/exhibit991.htm"
+   },
+   {
+    "titulo": "Informar con claridad qué cuenta como suscripción de FSD",
+    "combina": [
+     "D4",
+     "A4"
+    ],
+    "estado": "En marcha",
+    "descripcion": "Una cifra clara reduce el riesgo de que las metas de compensación y las declaraciones públicas se cuestionen.",
+    "vigilar": "Que el desglose entre compra única y suscripción se mantenga en cada reporte.",
+    "evidencia": "En el segundo trimestre de 2026 Tesla informó que 55% de sus clientes de pago de FSD eran compras únicas y 45% suscripciones.",
+    "fuente": "https://notateslaapp.com/news/4483/tesla-fsd-reaches-148-million-active-subscriptions"
+   }
+  ]
  }
 }

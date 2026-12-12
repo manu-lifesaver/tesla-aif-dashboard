@@ -10,10 +10,11 @@ Cada capítulo responde una pregunta y vive en `capitulos/<nombre>.py` con una f
 |---|---|
 | Inicio | ¿Qué es lo más importante hoy? |
 | 1. La historia | ¿Cómo se transformó Tesla? |
-| 2. Negocio, competencia y riesgos | ¿Cómo gana dinero, contra quién compite y qué puede salir mal? |
-| 3. Cómo se financió el crecimiento | ¿De dónde salió el dinero para crecer? |
-| 4. Economías de escala | ¿Al vender más, cada dólar vendido cuesta menos? |
-| 5. Los análisis financieros | ¿Qué dice cada análisis clásico y qué no puede decir? |
+| 2. Cómo cambió el modelo de negocio | ¿Qué parte del negocio cambió en cada etapa? |
+| 3. Negocio hoy, competencia y riesgos | ¿Cómo gana dinero, contra quién compite y qué puede salir mal? |
+| 4. Cómo se financió el crecimiento | ¿De dónde salió el dinero para crecer? |
+| 5. Economías de escala | ¿Al vender más, cada dólar vendido cuesta menos? |
+| 6. Los análisis financieros | ¿Qué dice cada análisis clásico y qué no puede decir? |
 | Laboratorio | ¿Cómo se comporta cualquier métrica? |
 
 ## Dos niveles de lectura
@@ -39,8 +40,13 @@ La app detecta el tema claro u oscuro y ajusta fondo y textos de las gráficas.
 - Las lecturas automáticas se redactan con cautela: una correlación o una coincidencia es una pista, no una causa.
 - Todo es descriptivo: sin recomendaciones de compra o venta.
 
+## Canvas por etapa
+El capítulo 2 rellena los nueve bloques del Business Model Canvas en cada etapa (`data/canvas.json`). Cada celda tiene un resumen, un texto, su fuente y una clasificación frente a la etapa anterior: *Nuevo* (aparece algo que antes no existía), *Cambia* (el bloque se transforma) o *Se mantiene*; la primera etapa es el punto de partida. La clasificación es un criterio del análisis. Las celdas de costos llevan cifras entre llaves que `modelo_negocio.py` calcula con los estados financieros de la etapa, y `tests/test_modelo_negocio.py` comprueba que estén los nueve bloques en cada etapa, que todo tenga fuente https y que ningún texto muestre valores vacíos.
+
 ## Datos cualitativos
-El capítulo 2 no sale de los estados financieros sino de `data/negocio.json`: ramas, rivales, FODA y segmentos anuales. Cada dato lleva su enlace, el texto del enlace es el sitio que lo publicó y `tests/test_negocio.py` comprueba que todos tengan fuente y que los segmentos sumen los ingresos del CSV. La «madurez» de cada rama es una clasificación propia, y se dice así en la app.
+El capítulo 3 no sale de los estados financieros sino de `data/negocio.json`: ramas, rivales, FODA y segmentos anuales. Cada dato lleva su enlace, el texto del enlace es el sitio que lo publicó y `tests/test_negocio.py` comprueba que todos tengan fuente y que los segmentos sumen los ingresos del CSV. La «madurez» de cada rama es una clasificación propia, y se dice así en la app.
+
+El FODA se amplía con una matriz de estrategias (`estrategias` en el mismo JSON): FO (Max-Max), DO (Min-Max), FA (Max-Min) y DA (Min-Min). Cada una indica los puntos del FODA que cruza (F1, D2, O3, A4...), su estado (En marcha, Anunciado o Propuesta del análisis) y qué indicador vigilar; las que no son propuestas llevan evidencia con fuente. Las pruebas verifican que cada tipo cruce los cuadrantes que le corresponden.
 
 ## Pendiente
 Comparativo financiero con pares (empresas que reportan a la SEC), escenarios y valuación con precio, despliegue en Render y actualización automática de los datos.

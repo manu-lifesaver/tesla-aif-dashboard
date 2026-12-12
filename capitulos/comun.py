@@ -1,5 +1,6 @@
 """Piezas compartidas por los capítulos."""
 from dataclasses import dataclass
+from urllib.parse import urlparse
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -76,3 +77,9 @@ def estilo(figura, titulo=None, altura=460):
         height=altura, margin=dict(l=10, r=10, t=60 if titulo else 30, b=10),
         legend=dict(orientation="h", yanchor="top", y=-0.18, x=0), hovermode="x unified")
     return figura
+
+
+def enlace(url, texto=None):
+    """Enlace cuyo texto es el sitio que publicó el dato, para distinguir a Tesla y la SEC de la prensa."""
+    dominio = urlparse(url).netloc.removeprefix("www.").removeprefix("app.")
+    return f"[{texto or dominio}]({url})"

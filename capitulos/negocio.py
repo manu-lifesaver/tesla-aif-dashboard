@@ -1,12 +1,10 @@
-"""Capítulo 2: modelo de negocio, rivales por rama y riesgos (FODA con evidencia)."""
-from urllib.parse import urlparse
-
+"""Capítulo 3: modelo de negocio, rivales por rama y riesgos (FODA con evidencia)."""
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
 import negocio
-from capitulos.comun import ENTRA, estilo
+from capitulos.comun import ENTRA, enlace as _enlace, estilo
 from catalogo import texto_pct
 
 GRIS = "#8d8d8d"
@@ -17,12 +15,6 @@ AZUL_AUTOS = "#1f4e8c"
 @st.cache_data
 def _datos():
     return negocio.cargar_negocio()
-
-
-def _enlace(url, texto=None):
-    """Enlace cuyo texto es el sitio que publicó el dato, para distinguir a Tesla y la SEC de la prensa."""
-    dominio = urlparse(url).netloc.removeprefix("www.").removeprefix("app.")
-    return f"[{texto or dominio}]({url})"
 
 
 def _como_gana(datos):
@@ -151,27 +143,68 @@ def _indicadores(m, o):
         if pd.notna(ultimo["deuda_total"]) else c4.metric("Efectivo menos deuda", "n.d.")
 
 
+ESTADOS = {"En marcha": ":green[En marcha]", "Anunciado": ":orange[Anunciado]",
+           "Propuesta del análisis": ":violet[Propuesta del análisis]"}
+
+
 def _foda(datos, m, o):
     st.write("Una síntesis de lo que muestran los datos y las fuentes de las secciones anteriores. "
-             "Cada punto lleva su evidencia y un enlace cuyo nombre indica quién publicó el dato (Tesla, la SEC o prensa especializada).")
-    mitades = [datos["foda"]["Fortalezas"], datos["foda"]["Debilidades"], datos["foda"]["Oportunidades"], datos["foda"]["Amenazas"]]
-    etiquetas = ["Fortalezas (internas, a favor)", "Debilidades (internas, en contra)",
-                 "Oportunidades (externas, a favor)", "Amenazas (externas, en contra)"]
-    for fila in (0, 2):
+             "Cada punto lleva su evidencia y un enlace cuyo nombre indica quién publicó el dato (Tesla, la SEC o prensa especializada). "
+             "Cada punto tiene un código (F1, D2, O3, A4...) que las estrategias de más abajo usan para indicar qué cruzan.")
+    for fila in ("Fortalezas", "Oportunidades"):
         izquierda, derecha = st.columns(2)
-        for columna, puntos, etiqueta in ((izquierda, mitades[fila], etiquetas[fila]), (derecha, mitades[fila + 1], etiquetas[fila + 1])):
+        pares = ((izquierda, "Fortalezas", "Fortalezas (internas, a favor)"), (derecha, "Debilidades", "Debilidades (internas, en contra)")) \
+            if fila == "Fortalezas" else \
+            ((izquierda, "Oportunidades", "Oportunidades (externas, a favor)"), (derecha, "Amenazas", "Amenazas (externas, en contra)"))
+        for columna, cuadrante, etiqueta in pares:
             with columna:
                 with st.container(border=True):
                     st.markdown(f"**{etiqueta}**")
-                    for p in puntos:
-                        st.markdown(f"- **{p['punto']}.** {p['evidencia']} ({_enlace(p['fuente'])})")
-    st.caption("El FODA no pondera: no dice qué punto pesa más ni cuál es más probable. Es un orden para pensar, no una conclusión.")
+                    prefijo = negocio.PREFIJOS[cuadrante]
+                    for i, p in enumerate(datos["foda"][cuadrante], start=1):
+                        st.markdown(f"- **{prefijo}{i} · {p['punto']}.** {p['evidencia']} ({_enlace(p['fuente'])})")
+    st.caption("El FODA simple no pondera ni dice qué hacer: es el insumo de la matriz de estrategias que sigue.")
+    _estrategias(datos)
     _indicadores(m, o)
+
+
+def _estrategias(datos):
+    """FODA ampliado (matriz TOWS): estrategias que cruzan un cuadrante interno con uno externo."""
+    puntos = negocio.foda_con_ids(datos)
+    st.subheader("FODA ampliado: estrategias cruzadas")
+    st.write("Cruzar los cuadrantes convierte el diagnóstico en opciones de acción. Cada estrategia combina al menos un punto interno "
+             "(fortaleza o debilidad) con uno externo (oportunidad o amenaza) y dice qué vigilar para saber si funciona.")
+    with st.expander("Cómo leer la matriz"):
+        for clave, (nombre, a, b, idea) in negocio.TIPOS.items():
+            st.markdown(f"- **{nombre} ({clave}):** {a} × {b}. {idea}")
+        st.markdown("«Max» significa maximizar (aprovechar) y «Min» minimizar (reducir). La primera palabra corresponde al factor interno; "
+                    "la segunda, al externo.")
+    st.caption("Estado: **En marcha** y **Anunciado** llevan la evidencia y su fuente; **Propuesta del análisis** es una opción lógica que "
+               "esta app plantea a partir de los datos, no un plan declarado por Tesla. Nada de esto es una recomendación de compra o venta.")
+    for fila in (("FO", "DO"), ("FA", "DA")):
+        for columna, clave in zip(st.columns(2), fila):
+            nombre, a, b, idea = negocio.TIPOS[clave]
+            with columna:
+                with st.container(border=True):
+                    st.markdown(f"**{nombre} · {clave}** ({a} × {b})")
+                    lista = datos["estrategias"][clave]
+                    for i, e in enumerate(lista):
+                        codigos = " + ".join(f"{c} {puntos[c]['punto']}" for c in e["combina"])
+                        st.markdown(f"**{e['titulo']}**")
+                        st.caption(f"Combina: {codigos}")
+                        st.write(e["descripcion"])
+                        linea = f"Estado: {ESTADOS[e['estado']]}"
+                        if "evidencia" in e:
+                            linea += f" · {e['evidencia']} ({_enlace(e['fuente'])})"
+                        st.markdown(linea)
+                        st.markdown(f"*Qué vigilar:* {e['vigilar']}")
+                        if i < len(lista) - 1:
+                            st.divider()
 
 
 def mostrar(m, o):
     """Capítulo de negocio: cómo gana dinero, ramas y rivales, y riesgos."""
-    st.header("2. Negocio, competencia y riesgos")
+    st.header("3. Negocio hoy, competencia y riesgos")
     st.write(
         "Antes de los números conviene saber qué hace la empresa. Tesla ya no es solo una fabricante de coches: "
         "reúne seis negocios, de los cuales dos generan casi todos los ingresos y cuatro son apuestas en distintas etapas. "

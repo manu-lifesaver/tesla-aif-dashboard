@@ -37,3 +37,22 @@ def peso_en_utilidad_bruta(tabla, anio):
     """Qué parte de la utilidad bruta total aportó cada segmento en un año."""
     del_anio = tabla[tabla["anio"] == anio].set_index("segmento")["utilidad_bruta"]
     return del_anio / del_anio.sum()
+
+
+PREFIJOS = {"Fortalezas": "F", "Debilidades": "D", "Oportunidades": "O", "Amenazas": "A"}
+# Tipo de estrategia -> (nombre, cuadrantes que cruza)
+TIPOS = {
+    "FO": ("Max-Max", "Fortalezas", "Oportunidades", "Usar lo fuerte para aprovechar lo que se abre."),
+    "DO": ("Min-Max", "Debilidades", "Oportunidades", "Reducir una debilidad apoyándose en una oportunidad."),
+    "FA": ("Max-Min", "Fortalezas", "Amenazas", "Usar lo fuerte para neutralizar una amenaza."),
+    "DA": ("Min-Min", "Debilidades", "Amenazas", "Defenderse: que una debilidad no se vuelva una amenaza real."),
+}
+
+
+def foda_con_ids(datos):
+    """Cada punto del FODA con un código (F1, D2, O3, A4...) para que las estrategias indiquen qué cruzan."""
+    puntos = {}
+    for cuadrante, prefijo in PREFIJOS.items():
+        for i, punto in enumerate(datos["foda"][cuadrante], start=1):
+            puntos[f"{prefijo}{i}"] = {**punto, "cuadrante": cuadrante}
+    return puntos

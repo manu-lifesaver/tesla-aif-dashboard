@@ -1,0 +1,503 @@
+{
+ "actualizado": "2026-12-11",
+ "bloques": [
+  {
+   "clave": "segmentos",
+   "nombre": "Segmentos de clientes",
+   "pregunta": "¿A quién sirve?",
+   "grupo": "clientes"
+  },
+  {
+   "clave": "propuesta",
+   "nombre": "Propuesta de valor",
+   "pregunta": "¿Qué ofrece?",
+   "grupo": "propuesta"
+  },
+  {
+   "clave": "canales",
+   "nombre": "Canales",
+   "pregunta": "¿Cómo llega al cliente?",
+   "grupo": "clientes"
+  },
+  {
+   "clave": "relaciones",
+   "nombre": "Relaciones con clientes",
+   "pregunta": "¿Cómo los atiende y retiene?",
+   "grupo": "clientes"
+  },
+  {
+   "clave": "ingresos",
+   "nombre": "Fuentes de ingresos",
+   "pregunta": "¿Cómo gana dinero?",
+   "grupo": "dinero"
+  },
+  {
+   "clave": "recursos",
+   "nombre": "Recursos clave",
+   "pregunta": "¿Qué activos necesita?",
+   "grupo": "infraestructura"
+  },
+  {
+   "clave": "actividades",
+   "nombre": "Actividades clave",
+   "pregunta": "¿Qué hace para operar?",
+   "grupo": "infraestructura"
+  },
+  {
+   "clave": "socios",
+   "nombre": "Socios clave",
+   "pregunta": "¿Con quién se alía?",
+   "grupo": "infraestructura"
+  },
+  {
+   "clave": "costos",
+   "nombre": "Estructura de costos",
+   "pregunta": "¿Qué le cuesta más?",
+   "grupo": "dinero"
+  }
+ ],
+ "etapas": {
+  "1. Probar la idea": {
+   "frase": "Vender un deportivo eléctrico caro para demostrar la tecnología y financiar el siguiente modelo.",
+   "bloques": {
+    "segmentos": {
+     "resumen": "Compradores de alto poder adquisitivo y fabricantes",
+     "texto": "Personas dispuestas a pagar un deportivo eléctrico de unos 89 mil dólares y, en paralelo, fabricantes de coches (Daimler, Toyota) que compraban a Tesla sistemas eléctricos de propulsión.",
+     "cambio": "Base",
+     "fuentes": [
+      "https://www.tesla.com/secret-master-plan",
+      "https://www.sec.gov/Archives/edgar/data/1318605/000119312511054847/d10k.htm"
+     ]
+    },
+    "propuesta": {
+     "resumen": "Deportivo eléctrico sin compromisos",
+     "texto": "Un coche eléctrico que compite en aceleración con un deportivo de gasolina y no emite gases por el escape. La idea declarada: con las ganancias del caro se paga uno más barato.",
+     "cambio": "Base",
+     "fuentes": [
+      "https://www.tesla.com/secret-master-plan",
+      "https://www.sec.gov/Archives/edgar/data/1318605/000119312511054847/d10k.htm"
+     ]
+    },
+    "canales": {
+     "resumen": "Ventas directas: web, teléfono y tiendas propias",
+     "texto": "Venta directa al consumidor por teléfono, internet, eventos y una red de tiendas propias; la primera abrió en Los Ángeles en 2008. Sin concesionarios.",
+     "cambio": "Base",
+     "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1318605/000119312510017054/ds1.htm"
+     ]
+    },
+    "relaciones": {
+     "resumen": "Galerías y servicio propio",
+     "texto": "La empresa vende y da servicio con su propia red, y usa las galerías para que el cliente conozca el coche antes de comprarlo.",
+     "cambio": "Base",
+     "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1318605/000119312510017054/ds1.htm"
+     ]
+    },
+    "ingresos": {
+     "resumen": "Roadster y sistemas de propulsión",
+     "texto": "Venta del Roadster (937 unidades en 18 países hasta 2009) y desarrollo y venta de sistemas de propulsión eléctrica a otros fabricantes.",
+     "cambio": "Base",
+     "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1318605/000119312510017054/ds1.htm",
+      "https://www.sec.gov/Archives/edgar/data/1318605/000119312511054847/d10k.htm"
+     ]
+    },
+    "recursos": {
+     "resumen": "Tecnología de propulsión y capital externo",
+     "texto": "El sistema eléctrico propio es la base del negocio. Para financiarse, Tesla salió a bolsa en 2010 y contó con la inversión de Daimler.",
+     "cambio": "Base",
+     "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1318605/000119312511054847/d10k.htm",
+      "https://www.tesla.com/secret-master-plan"
+     ]
+    },
+    "actividades": {
+     "resumen": "Fabricar el Roadster y desarrollar el Model S",
+     "texto": "Diseñar y fabricar el Roadster, desarrollar el Model S (previsto para 2012) y desarrollar sistemas de propulsión por encargo.",
+     "cambio": "Base",
+     "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1318605/000119312510017054/ds1.htm"
+     ]
+    },
+    "socios": {
+     "resumen": "Daimler y Toyota",
+     "texto": "Daimler (cliente e inversor) y Toyota (sistema de propulsión validado para su RAV4 eléctrico).",
+     "cambio": "Base",
+     "fuentes": [
+      "https://www.sec.gov/Archives/edgar/data/1318605/000119312511054847/d10k.htm"
+     ]
+    },
+    "costos": {
+     "resumen": "Ingeniería e inversión por delante de las ventas",
+     "texto": "La investigación y desarrollo equivalía a {id_ventas_fin:.0%} de las ventas y el capex a {capex_ventas_fin:.0%} (12 meses al cierre de 2012): el negocio gastaba en tecnología y fábrica más de lo que vendía.",
+     "cambio": "Base",
+     "fuentes": [
+      "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1318605&type=10-K"
+     ],
+     "datos": true
+    }
+   }
+  },
+  "2. Del lujo al volumen": {
+   "frase": "Del producto a la plataforma: coche, red de carga, baterías propias y almacenamiento de energía.",
+   "bloques": {
+    "segmentos": {
+     "resumen": "Premium con el Model S, masivo con reservas, y energía",
+     "texto": "El Model S llegó al comprador exigente con un precio base cercano a 50 mil dólares. En 2016, 325,000 personas reservaron el Model 3. En 2015 se sumaron hogares y empresas como clientes de baterías (entre las empresas, Amazon y Target).",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://www.industryweek.com/innovation/tesla-taps-sun-free-electric-car-fuel",
+      "https://money.cnn.com/2016/04/07/autos/tesla-model-3-orders/",
+      "https://dc.fortune.com/2015/05/01/tesla-energy-reveal/"
+     ]
+    },
+    "propuesta": {
+     "resumen": "Sedán eléctrico premium y carga gratis",
+     "texto": "Un sedán eléctrico premium muy bien valorado y con carga rápida gratuita de por vida en la red propia. En 2015 se añadió almacenar energía solar en casa (Powerwall).",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://www.jalopnik.com/how-tesla-and-elon-musk-owned-2013-1485248845",
+      "https://webarchive.library.unt.edu/web/20141206074209/http://www.teslamotors.com/supercharger",
+      "https://www.autoblog.com/2015/04/30/tesla-powerwall-expands-ev-battery-tech-home-business/"
+     ]
+    },
+    "canales": {
+     "resumen": "Directo, pese a los concesionarios",
+     "texto": "Se mantiene la venta directa por tiendas y web, ahora con demandas y leyes de distribuidores que prohíben a un fabricante vender directo en muchos estados. Las reservas del Model 3 se hicieron en tienda y en línea.",
+     "cambio": "Se mantiene",
+     "fuentes": [
+      "https://www.npr.org/2013/05/19/184882045/tesla-rides-high-but-faces-formidable-foe-car-dealers",
+      "https://money.cnn.com/2016/04/07/autos/tesla-model-3-orders/"
+     ]
+    },
+    "relaciones": {
+     "resumen": "Carga gratuita y boca a boca",
+     "texto": "Superchargers gratuitos de por vida para los dueños del Model S y casi nada de publicidad: la demanda del Model 3 se atribuyó al boca a boca.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://webarchive.library.unt.edu/web/20141206074209/http://www.teslamotors.com/supercharger",
+      "https://www.kitguru.net/channel/generaltech/jon-martindale/tesla-3-pre-orders-surprise-all-as-they-close-in-on-300k/"
+     ]
+    },
+    "ingresos": {
+     "resumen": "Coches, créditos de emisiones y almacenamiento",
+     "texto": "Venta de coches, créditos de cero emisiones (ayudaron al primer trimestre con ganancias, en 2013) y una línea nueva: baterías Powerwall (de 3,000 dólares) y Powerpack para empresas.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://www.npr.org/2013/05/19/184882045/tesla-rides-high-but-faces-formidable-foe-car-dealers",
+      "https://www.autoblog.com/2015/04/30/tesla-powerwall-expands-ev-battery-tech-home-business/"
+     ]
+    },
+    "recursos": {
+     "resumen": "Gigafactory y red de Superchargers",
+     "texto": "La Gigafactory de baterías (con Panasonic) y la red de carga propia, que empezó con seis estaciones en 2012. Tesla esperaba bajar hasta 30% el costo de la batería con la escala.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://ir.tesla.com/press-release/panasonic-and-tesla-sign-agreement-gigafactory",
+      "https://spectrum.ieee.org/energywise/green-tech/fuel-cells/tesla-panasonic-team-up-for-giga-battery-factory",
+      "https://www.cars.com/articles/2012/09/tesla-introduces-free-quick-charge-network-for-model-s-owners"
+     ]
+    },
+    "actividades": {
+     "resumen": "Producir Model S y X, construir fábrica y red de carga",
+     "texto": "Fabricar el Model S y el Model X, construir la Gigafactory y la red de carga, lanzar la línea de almacenamiento y desplegar conducción parcialmente autónoma (Autopilot).",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://www.tesla.com/master-plan-part-deux",
+      "https://ir.tesla.com/press-release/panasonic-and-tesla-sign-agreement-gigafactory",
+      "https://www.autoblog.com/2015/04/30/tesla-powerwall-expands-ev-battery-tech-home-business/"
+     ]
+    },
+    "socios": {
+     "resumen": "Panasonic como socio central",
+     "texto": "Panasonic fabrica las celdas dentro de la Gigafactory y Tesla gestiona terrenos y edificios. SolarCity (en la que Musk era el mayor accionista) pasa a ser parte del plan de energía.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://ir.tesla.com/press-release/panasonic-and-tesla-sign-agreement-gigafactory",
+      "https://www.foxbusiness.com/markets/shareholders-approve-tesla-motors-inc-acquisition-of-solarcity"
+     ]
+    },
+    "costos": {
+     "resumen": "Fábricas y baterías antes que las ventas",
+     "texto": "El capex pesaba {capex_ventas_fin:.0%} de las ventas al cierre de 2016 y la deuda total llegó a {deuda_mil_m:.1f} mil millones de USD.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1318605&type=10-K"
+     ],
+     "datos": true
+    }
+   }
+  },
+  "3. Producción masiva": {
+   "frase": "Un coche masivo, ventas en línea y energía integrada con SolarCity.",
+   "bloques": {
+    "segmentos": {
+     "resumen": "Mercado masivo y dueños de energía solar",
+     "texto": "El Model 3 apunta al consumidor de volumen con un precio de partida de 35 mil dólares. Con SolarCity se suman clientes de paneles solares, y con el seguro, los propios dueños.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://www.axios.com/2019/03/01/teslas-35000-model-3-closing-stores-elon-musk",
+      "https://siliconangle.com/blog/2016/11/21/tesla-finally-completes-its-2-6b-acquisition-of-solarcity/",
+      "https://www.tesla.com/en_EU/blog/introducing-tesla-insurance"
+     ]
+    },
+    "propuesta": {
+     "resumen": "Coche asequible y energía integrada",
+     "texto": "Un eléctrico de 35 mil dólares con 220 millas de autonomía, techo solar con batería integrada y un seguro que promete tarifas hasta 20% más bajas.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://www.axios.com/2019/03/01/teslas-35000-model-3-closing-stores-elon-musk",
+      "https://www.tesla.com/master-plan-part-deux",
+      "https://www.tesla.com/en_EU/blog/introducing-tesla-insurance"
+     ]
+    },
+    "canales": {
+     "resumen": "Ventas en línea y tiendas como galería",
+     "texto": "En 2019 anunció pasar todas las ventas a internet y cerrar tiendas; poco después rectificó y dejó abiertas más tiendas, sin dejar de vender en línea.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://www.axios.com/2019/03/01/teslas-35000-model-3-closing-stores-elon-musk",
+      "https://www.pbs.org/newshour/nation/tesla-walks-back-its-plan-to-close-most-showrooms"
+     ]
+    },
+    "relaciones": {
+     "resumen": "Seguro propio y carga con límites",
+     "texto": "Nace Tesla Insurance. La carga gratuita ilimitada deja de ser estándar: los pedidos de Model S y X entre enero de 2017 y noviembre de 2018 recibieron 400 kWh gratis al año.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://www.tesla.com/en_EU/blog/introducing-tesla-insurance",
+      "https://Www.Wikipedia.org/wiki/Tesla_station"
+     ]
+    },
+    "ingresos": {
+     "resumen": "Model 3, energía solar, seguro y software",
+     "texto": "Aparecen el seguro, los ingresos solares de SolarCity (compra de 2,600 millones de dólares) y el software de conducción: FSD se vendió desde 5,000 dólares en abril de 2019.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://siliconangle.com/blog/2016/11/21/tesla-finally-completes-its-2-6b-acquisition-of-solarcity/",
+      "https://www.tesla.com/en_EU/blog/introducing-tesla-insurance",
+      "https://www.notateslaapp.com/news/958/tesla-fsd-price-increase-history"
+     ]
+    },
+    "recursos": {
+     "resumen": "Gigafactory en producción y fábrica en China",
+     "texto": "La Gigafactory de Nevada pasa a producir celdas en 2017 y Panasonic amplía hasta 13 líneas. En 2019 se instala la fábrica de Shanghái, con el montaje del Model 3 operando en octubre.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://Www.Wikipedia.org/wiki/Tesla_station",
+      "https://cleantechnica.com/2018/07/31/breaking-panasonic-to-increase-gigafactory-cell-production-more-than-30-by-end-of-2018/",
+      "https://en.wikipedia.com/wiki/Giga_Shanghai"
+     ]
+    },
+    "actividades": {
+     "resumen": "Subir la producción del Model 3",
+     "texto": "Llegar a 5,000 Model 3 por semana en junio de 2018, incluso con una línea de ensamblaje bajo una carpa en Fremont, y construir la fábrica de Shanghái.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://techcrunch.com/2018/07/02/elon-musk-model-3-tent-tesla",
+      "https://en.wikipedia.com/wiki/Giga_Shanghai"
+     ]
+    },
+    "socios": {
+     "resumen": "Panasonic ampliado y aseguradora respaldo",
+     "texto": "Panasonic aumenta su capacidad en la Gigafactory. Para el seguro, Tesla tiene licencia como agente de State National, unidad de Markel, que respalda las pólizas.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://cleantechnica.com/2018/07/31/breaking-panasonic-to-increase-gigafactory-cell-production-more-than-30-by-end-of-2018/",
+      "https://tribune.com.pk/story/2044731/tesla-rolls-insurance-california"
+     ]
+    },
+    "costos": {
+     "resumen": "Recorte de costos de venta y fábrica en rampa",
+     "texto": "Cerrar tiendas permitía bajar precios cerca de 6%. Al cierre de 2019 el capex era {capex_ventas_fin:.0%} de las ventas, la I+D {id_ventas_fin:.0%} y la deuda {deuda_mil_m:.1f} mil millones de USD.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://www.axios.com/2019/03/01/teslas-35000-model-3-closing-stores-elon-musk",
+      "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1318605&type=10-K"
+     ],
+     "datos": true
+    }
+   }
+  },
+  "4. Escala global": {
+   "frase": "Escala global y software: fábricas regionales, FSD de pago y apertura de la red de carga.",
+   "bloques": {
+    "segmentos": {
+     "resumen": "Compradores de todo el mundo y otras marcas",
+     "texto": "Compradores en Norteamérica, Europa y Asia, dueños que pagan por software y, desde 2023, conductores de Ford, GM y otras marcas que cargan en Superchargers.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://cnevpost.com/2022/07/21/giga-shanghai-becomes-teslas-largest-facility-with-annual-capacity-of-over-750000-vehicles",
+      "https://insideevs.com/news/671476/tesla-make-3-billion-opening-up-charging-network/",
+      "https://techcrunch.com/2024/09/26/tesla-superchargers-gm-ford-rivian-and-other-ev-brands-with-access/"
+     ]
+    },
+    "propuesta": {
+     "resumen": "Coche global, software y red abierta",
+     "texto": "Los mismos modelos de volumen, producidos más cerca de cada mercado, más FSD (en beta) como extra de pago y una red de carga que se abre a competidores.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://cnevpost.com/2022/07/21/giga-shanghai-becomes-teslas-largest-facility-with-annual-capacity-of-over-750000-vehicles",
+      "https://www.notateslaapp.com/news/958/tesla-fsd-price-increase-history",
+      "https://insideevs.com/news/671476/tesla-make-3-billion-opening-up-charging-network/"
+     ]
+    },
+    "canales": {
+     "resumen": "En línea con precios más agresivos",
+     "texto": "Se mantiene la venta en línea. En enero de 2023 recorta hasta 20% el precio del Model Y para sostener la demanda y alcanzar créditos fiscales.",
+     "cambio": "Se mantiene",
+     "fuentes": [
+      "https://fortune.com/2023/01/13/tesla-price-cut-model-elon-musk-demand-ford-general-motors-ev/"
+     ]
+    },
+    "relaciones": {
+     "resumen": "Actualizaciones y suscripción de software",
+     "texto": "El coche mejora con actualizaciones por internet y el cliente puede pagar FSD por suscripción mensual (199 dólares antes de abril de 2024).",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://www.notateslaapp.com/news/958/tesla-fsd-price-increase-history",
+      "https://electrek.co/2024/04/21/tesla-lowers-price-of-full-self-driving-to-8000-down-from-12000/"
+     ]
+    },
+    "ingresos": {
+     "resumen": "Coches con precios a la baja, FSD y créditos",
+     "texto": "Los ingresos siguen dominados por la venta de coches, ahora con precios a la baja. FSD subió de 8,000 dólares (2020) a 15,000 (2022) y bajó a 12,000 (2023). Abrir la red de carga podría sumar ingresos.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://www.notateslaapp.com/news/958/tesla-fsd-price-increase-history",
+      "https://fortune.com/2023/01/13/tesla-price-cut-model-elon-musk-demand-ford-general-motors-ev/",
+      "https://insideevs.com/news/671476/tesla-make-3-billion-opening-up-charging-network/"
+     ]
+    },
+    "recursos": {
+     "resumen": "Fábricas en cuatro regiones",
+     "texto": "Shanghái con capacidad de más de 750,000 coches al año, Berlín y Texas con más de 250,000 cada una desde 2022, y más de 1.9 millones en total.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://cnevpost.com/2022/07/21/giga-shanghai-becomes-teslas-largest-facility-with-annual-capacity-of-over-750000-vehicles",
+      "https://insideevs.com/news/617854/tesla-production-sites-model-assignment-october2022/"
+     ]
+    },
+    "actividades": {
+     "resumen": "Abrir fábricas y sostener el volumen",
+     "texto": "Arrancar Berlín (marzo de 2022) y Texas (abril de 2022), competir en precio y publicar el Plan Maestro 3 (2023).",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://insideevs.com/news/617854/tesla-production-sites-model-assignment-october2022/",
+      "https://www.tesla.com/en_gb/master-plan-part-3"
+     ]
+    },
+    "socios": {
+     "resumen": "Rivales como usuarios de la red",
+     "texto": "Ford, GM y otras marcas adoptan el conector de Tesla (NACS) y pasan a ser clientes de su red de carga.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://insideevs.com/news/671476/tesla-make-3-billion-opening-up-charging-network/",
+      "https://techcrunch.com/2024/09/26/tesla-superchargers-gm-ford-rivian-and-other-ev-brands-with-access/"
+     ]
+    },
+    "costos": {
+     "resumen": "Recortes de precio comprimen el margen",
+     "texto": "El margen bruto automotriz bajó a 25.9% en el último trimestre de 2022. Al cierre de 2023 el capex era {capex_ventas_fin:.0%} de las ventas, la I+D {id_ventas_fin:.0%} y la deuda {deuda_mil_m:.1f} mil millones de USD.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://techcrunch.com/2023/01/25/tesla-reports-24-3b-revenue-in-the-fourth-quarter-beating-street-estimates",
+      "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1318605&type=10-K"
+     ],
+     "datos": true
+    }
+   }
+  },
+  "5. Presión y apuestas nuevas": {
+   "frase": "De fabricante a plataforma de IA física: software por suscripción, robotaxi, robots, chips y almacenamiento.",
+   "bloques": {
+    "segmentos": {
+     "resumen": "Clientes de FSD, de redes eléctricas y de robotaxi",
+     "texto": "1.74 millones de clientes de pago de FSD, empresas y eléctricas que compran Megapack, pasajeros del robotaxi de Austin y, más adelante, compradores del robot Optimus.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/",
+      "https://www.utilitydive.com/news/tesla-battery-storage-ev-samsung-lg/811266/",
+      "https://teslanorth.com/2026/10/21/tesla-q3-2026-earnings/"
+     ]
+    },
+    "propuesta": {
+     "resumen": "Autonomía, energía y robots",
+     "texto": "FSD supervisado por suscripción, robotaxi (Cybercab), el robot Optimus y almacenamiento para redes eléctricas.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/",
+      "https://teslanorth.com/2026/10/21/tesla-q3-2026-earnings/",
+      "https://sec.gov/Archives/edgar/data/1318605/000162828026026551/exhibit991.htm"
+     ]
+    },
+    "canales": {
+     "resumen": "Robotaxi propio y suscripción en la app",
+     "texto": "Tesla opera su propio servicio de robotaxi en Austin, además de la venta en línea.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://teslanorth.com/2026/10/21/tesla-q3-2026-earnings/",
+      "https://stockhub.kr/en/insights/20261022-tsla-cy26q3-earnings-call"
+     ]
+    },
+    "relaciones": {
+     "resumen": "Solo suscripción mensual",
+     "texto": "Desde el 14 de febrero de 2026 FSD ya no se vende como compra única: solo se contrata por suscripción mensual.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://electrek.co/2026/10/21/tesla-fsd-subscriptions-1-74-million-musk-pay-package/"
+     ]
+    },
+    "ingresos": {
+     "resumen": "Energía y servicios pesan más que antes",
+     "texto": "En 2025 los ingresos automotrices bajaron 10% (69.5 mil millones de dólares), mientras energía subió 27% (12.8) y servicios y otros 19% (12.5).",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://finance.yahoo.com/news/tesla-revenue-slips-2025-energy-163645200.html"
+     ]
+    },
+    "recursos": {
+     "resumen": "Chips propios, nuevas fábricas y caja",
+     "texto": "Un chip propio de IA (AI5, con Samsung y TSMC) y almacenamiento en nuevas fábricas, como Megapack 3 en Houston.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://www.techpowerup.com/348241/tesla-tapes-out-ai5-chip-in-partnership-with-tsmc-and-samsung",
+      "https://cleantechnica.com/2026/10/21/tesla-reports-a-great-3rd-quarter-robotaxi-fsd-finally-taking-off/",
+      "https://www.utilitydive.com/news/tesla-battery-storage-ev-samsung-lg/811266/",
+      "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1318605&type=10-K"
+     ]
+    },
+    "actividades": {
+     "resumen": "Fabricar Optimus, Cybercab y chips",
+     "texto": "Producción inicial de Optimus y Cybercab, chips AI5 y Megapack 3.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://thenextweb.com/news/tesla-q3-optimus-production-profit-cybercab",
+      "https://xenospectrum.com/en/tesla-q3-2026-optimus-profit/",
+      "https://cleantechnica.com/2026/10/21/tesla-reports-a-great-3rd-quarter-robotaxi-fsd-finally-taking-off/"
+     ]
+    },
+    "socios": {
+     "resumen": "Samsung y TSMC para los chips",
+     "texto": "Samsung (en Texas) y TSMC (en Arizona) fabrican el chip propio de IA AI5 que Tesla diseña.",
+     "cambio": "Nuevo",
+     "fuentes": [
+      "https://www.techpowerup.com/348241/tesla-tapes-out-ai5-chip-in-partnership-with-tsmc-and-samsung"
+     ]
+    },
+    "costos": {
+     "resumen": "Más gasto por dólar vendido",
+     "texto": "La I+D llegó a {id_ventas_fin:.1%} de las ventas y el capex a {capex_ventas_fin:.1%} (12 meses al {periodo_fin}): más gasto por cada dólar vendido, en IA, chips y robots.",
+     "cambio": "Cambia",
+     "fuentes": [
+      "https://thenextweb.com/news/tesla-q3-optimus-production-profit-cybercab",
+      "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1318605&type=10-K",
+      "https://stockhub.kr/en/insights/20261022-tsla-cy26q3-earnings-call"
+     ],
+     "datos": true
+    }
+   }
+  }
+ }
+}

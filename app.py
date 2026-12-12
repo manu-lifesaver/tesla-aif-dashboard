@@ -4,7 +4,7 @@ from pathlib import Path
 import streamlit as st
 
 import metricas
-from capitulos import analisis, escala, financiamiento, historia, inicio, laboratorio, negocio
+from capitulos import analisis, escala, financiamiento, historia, inicio, laboratorio, modelo, negocio
 from capitulos.comun import Opciones
 
 RUTA_CSV = Path(__file__).parent / "data" / "estados_financieros_trimestrales.csv"
@@ -12,10 +12,11 @@ RUTA_CSV = Path(__file__).parent / "data" / "estados_financieros_trimestrales.cs
 CAPITULOS = {
     "Inicio": inicio,
     "1. La historia": historia,
-    "2. Negocio, competencia y riesgos": negocio,
-    "3. Cómo se financió el crecimiento": financiamiento,
-    "4. Economías de escala": escala,
-    "5. Los análisis financieros": analisis,
+    "2. Cómo cambió el modelo de negocio": modelo,
+    "3. Negocio hoy, competencia y riesgos": negocio,
+    "4. Cómo se financió el crecimiento": financiamiento,
+    "5. Economías de escala": escala,
+    "6. Los análisis financieros": analisis,
     "Laboratorio": laboratorio,
 }
 

@@ -61,3 +61,24 @@ def test_margen_y_peso_de_energia():
 def test_comparativos_con_tesla():
     for comparativo in DATOS["comparativos"].values():
         assert "Tesla" in [d["nombre"] for d in comparativo["datos"]]
+
+
+def test_estrategias_cruzan_los_cuadrantes_correctos():
+    """FO usa F y O; DO usa D y O; FA usa F y A; DA usa D y A, y todos los códigos existen."""
+    ids = negocio.foda_con_ids(DATOS)
+    assert len(ids) == sum(len(DATOS["foda"][c]) for c in negocio.CUADRANTES)
+    for tipo, (_, a, b, _) in negocio.TIPOS.items():
+        estrategias = DATOS["estrategias"][tipo]
+        assert len(estrategias) >= 2, tipo
+        for e in estrategias:
+            cuadrantes = {ids[c]["cuadrante"] for c in e["combina"]}
+            assert cuadrantes == {a, b}, (tipo, e["titulo"])
+            assert e["descripcion"] and e["vigilar"]
+
+
+def test_estrategias_en_marcha_llevan_evidencia_con_fuente():
+    for estrategias in DATOS["estrategias"].values():
+        for e in estrategias:
+            assert e["estado"] in ("En marcha", "Anunciado", "Propuesta del análisis")
+            if e["estado"] != "Propuesta del análisis":
+                assert e["evidencia"] and e["fuente"].startswith("https://"), e["titulo"]
